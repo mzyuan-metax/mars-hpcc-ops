@@ -1,0 +1,15 @@
+  [PASS] gqa8-hkv1/prefill-flag-invariant: max|diff|=0.000e+00 (tol 0e+00)
+  [PASS] gqa8-hkv1/out-buffer: max|diff|=1.562e-02 (tol 3e-02)
+case edge-hkv1: {'s_q': 16, 'h_q': 16, 'h_kv': 1, 'd': 256, 'page_size': 16, 'num_blocks': 64, 'topk': 64, 'prefill': False, 'mode': 'edge'}
+  [PASS] edge-hkv1: max|diff|=7.812e-03 (tol 3e-02)
+  [PASS] edge-hkv1/prefill-flag-invariant: max|diff|=0.000e+00 (tol 0e+00)
+  [PASS] edge-hkv1/out-buffer: max|diff|=7.812e-03 (tol 3e-02)
+case prefill-hkv1: {'s_q': 48, 'h_q': 16, 'h_kv': 1, 'd': 256, 'page_size': 16, 'num_blocks': 128, 'topk': 512, 'prefill': True}
+  [PASS] prefill-hkv1: max|diff|=7.812e-03 (tol 3e-02)
+  [PASS] prefill-hkv1/prefill-flag-invariant: max|diff|=0.000e+00 (tol 0e+00)
+  [PASS] prefill-hkv1/out-buffer: max|diff|=7.812e-03 (tol 3e-02)
+case d128-probe: {'s_q': 8, 'h_q': 8, 'h_kv': 1, 'd': 128, 'page_size': 16, 'num_blocks': 32, 'topk': 32, 'prefill': False}
+  [PASS] d128-probe: max|diff|=7.812e-03 (tol 3e-02)
+  [PASS] d128-probe/prefill-flag-invariant: max|diff|=0.000e+00 (tol 0e+00)
+  [PASS] d128-probe/out-buffer: max|diff|=7.812e-03 (tol 3e-02)
+ALL PASS

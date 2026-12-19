@@ -1,0 +1,42 @@
+flash_attn_3 version: 3.0.0
+device: Mars GPU
+[PASS] dense_float16_D64_fwd: maxdiff=4.449e-04 cos=1.000000 shape=(2, 128, 8, 64)
+[PASS] lse_dense_float16_D64_fwd: maxdiff=4.768e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_float16_D64_causal: maxdiff=1.208e-03 cos=1.000000 shape=(2, 128, 8, 64)
+[PASS] lse_dense_float16_D64_causal: maxdiff=9.537e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_float16_D128_fwd: maxdiff=3.498e-04 cos=1.000000 shape=(2, 128, 8, 128)
+[PASS] lse_dense_float16_D128_fwd: maxdiff=9.537e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_float16_D128_causal: maxdiff=9.384e-04 cos=1.000000 shape=(2, 128, 8, 128)
+[PASS] lse_dense_float16_D128_causal: maxdiff=9.537e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_bfloat16_D64_fwd: maxdiff=3.483e-03 cos=0.999998 shape=(2, 128, 8, 64)
+[PASS] lse_dense_bfloat16_D64_fwd: maxdiff=9.537e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_bfloat16_D64_causal: maxdiff=8.044e-03 cos=0.999998 shape=(2, 128, 8, 64)
+[PASS] lse_dense_bfloat16_D64_causal: maxdiff=4.768e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_bfloat16_D128_fwd: maxdiff=2.248e-03 cos=0.999998 shape=(2, 128, 8, 128)
+[PASS] lse_dense_bfloat16_D128_fwd: maxdiff=9.537e-07 cos=1.000000 lse [B,H,S]
+[PASS] dense_bfloat16_D128_causal: maxdiff=8.465e-03 cos=0.999998 shape=(2, 128, 8, 128)
+[PASS] lse_dense_bfloat16_D128_causal: maxdiff=9.537e-07 cos=1.000000 lse [B,H,S]
+[PASS] mqa_fp16_causal: maxdiff=9.067e-04 cos=1.000000 
+[PASS] varlen_fp16_fwd: maxdiff=2.388e-04 cos=1.000000 shape=(512, 8, 64) lens=[300, 212]
+[PASS] varlen_fp16_causal: maxdiff=8.368e-04 cos=1.000000 shape=(512, 8, 64) lens=[300, 212]
+[PASS] varlen_fp16_causal_seqused: maxdiff=9.866e-04 cos=1.000000 shape=(512, 8, 64) lens=[300, 212]
+[PASS] qkvpacked_5d_fp16_causal: maxdiff=9.708e-04 cos=1.000000 shape=(2, 64, 8, 64)
+[PASS] qkvpacked_4d_gqa_fp16_causal: maxdiff=9.604e-04 cos=1.000000 shape=(2, 64, 8, 64)
+[PASS] softcap_fp16: maxdiff=3.067e-04 cos=1.000000 
+[PASS] window_fp16: maxdiff=1.097e-03 cos=1.000000 causal-side window (16,0)
+[PASS] kvcache_float16_decode: maxdiff=2.515e-04 cos=1.000000 shape=(2, 1, 8, 64)
+[PASS] kvcache_bfloat16_decode: maxdiff=2.377e-03 cos=0.999998 shape=(2, 1, 8, 64)
+[PASS] kvcache_paged_fp16: maxdiff=1.276e-04 cos=1.000000 shape=(2, 1, 8, 64)
+[PASS] kvcache_batchidx_fp16: maxdiff=1.546e-04 cos=1.000000 shape=(2, 1, 8, 64)
+[PASS] kvcache_causal_fp16: maxdiff=2.311e-04 cos=1.000000 shape=(2, 4, 8, 64)
+[PASS] kvcache_append_fp16: maxdiff=1.681e-04 cos=1.000000 inplace_diff=0.0e+00
+[PASS] kvcache_lse_fp32: maxdiff=4.768e-07 cos=1.000000 4-tuple contract ok
+[INFO] kvcache_rotary ran, shape=(1, 1, 4, 64)
+[PASS] kvcache_rotary_append_causal_fp16: maxdiff=7.116e-04 cos=1.000000 shape=(2, 1, 8, 64)
+[PASS] return_attn_probs dense contract (out, lse[B,H,S])
+[PASS] fp8 gate raised: only htcore series support fp8 attention
+[PASS] fp16+descale ignored (diff=0)
+[PASS] attention_chunk/num_splits/pack_gqa/sm_margin no-op (diff=0.0e+00)
+
+== SUMMARY: 32 checks, 0 FAIL ==
+ALL PASS

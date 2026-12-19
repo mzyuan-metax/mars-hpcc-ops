@@ -1,0 +1,29 @@
+================================================================
+ flash_attn 真卡测试 @ Mars GPU (flash-attention-mars)
+================================================================
+torch        : 2.13.0+torch2.13-hpcc3.10.2.6
+flash_attn   : 2.6.3
+cuda avail   : True
+device count : 1
+device name  : Mars GPU
+capability   : (8, 0)
+
+[Test 1] forward flash_attn_func (non-causal)
+  out (2, 128, 8, 64) torch.float16; max|diff| vs ref = 4.883e-04  -> PASS
+
+[Test 2] forward causal=True
+  max|diff| vs causal-ref = 9.766e-04  -> PASS
+
+[Test 3] backward gradients
+  grad norms q/k/v = 4.972e+01 / 6.729e+01 / 3.656e+02  -> PASS
+
+[Test 4] bf16 forward
+  bf16 max|diff| = 3.906e-03  -> PASS
+
+================================================================
+  T1_forward: PASS
+  T2_causal: PASS
+  T3_backward: PASS
+  T4_bf16: PASS
+  ALL: PASS ✅
+================================================================

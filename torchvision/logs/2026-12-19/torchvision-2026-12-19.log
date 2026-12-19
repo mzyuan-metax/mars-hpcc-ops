@@ -1,0 +1,15 @@
+<remote>/fa-venv/lib/python3.12/site-packages/torchvision/io/image.py:14: UserWarning: Failed to load image Python extension: 'Could not load this library: <remote>/fa-venv/lib/python3.12/site-packages/torchvision/image.so'If you don't plan on using image functionality from `torchvision.io`, you can ignore this warning. Otherwise, there might be something wrong with your environment. Did you have `libjpeg` or `libpng` installed before building `torchvision` from source?
+  warn(
+torchvision=0.25.0+mars3.10.2.6torch2.13 torch=2.13.0+torch2.13-hpcc3.10.2.6 device=Mars GPU
+[PASS] ops.nms cuda vs cpu  keep=[0, 2, 4]
+[PASS] roi_align fwd cuda vs cpu  maxdiff=8.941e-08
+[PASS] roi_align bwd cuda vs cpu  maxgradiff=1.490e-08
+[PASS] ps_roi_align/pool fwd  shapes (3, 1, 2, 2) (3, 1, 2, 2)
+[PASS] deform_conv2d fwd  shape=(1, 8, 16, 16)
+[PASS] transforms.resize cuda vs cpu  maxdiff=0.000e+00
+[FAIL] io.decode_jpeg  exception: '_OpNamespace' 'image' object has no attribute 'decode_jpeg'
+[FAIL] VideoReader decode  exception: ffmpeg gen failed: /usr/bin/ffmpeg: error while loading shared libraries: libxcb-shm.so.0: cannot open shared object file: No such file or directory
+
+[PASS] resnet18 fwd gpu  shape=(2, 1000)
+
+==== 7/9 PASS ====

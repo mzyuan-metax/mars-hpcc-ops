@@ -1,0 +1,10 @@
+vendor oracle: disabled (set KDA_VENDOR_SO)
+
+=== RESULTS ===
+nostate_T128_H2           vs_ref: err_ratio=5.51e-03 max_abs=3.66e-04  t=0.00s finite=True
+nostate_T512_H4           vs_ref: err_ratio=4.77e-03 max_abs=4.88e-04  t=0.00s finite=True
+state_bf16_T256_H2        vs_ref: err_ratio=5.06e-03 max_abs=2.44e-04  state: err_ratio=3.29e-03  t=0.00s finite=True
+varlen_[130,300]_H2       vs_ref: err_ratio=4.83e-03 max_abs=2.44e-04  state: err_ratio=3.19e-03  t=0.00s finite=True
+gN0_8_T256_H2             vs_ref: err_ratio=5.05e-03 max_abs=2.44e-04  t=0.00s finite=True
+
+ALL PASS

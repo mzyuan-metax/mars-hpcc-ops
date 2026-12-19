@@ -1,0 +1,14 @@
+apex=? torch=2.13.0+torch2.13-hpcc3.10.2.6 device=Mars GPU
+<remote>/fa-venv/lib/python3.12/site-packages/apex/normalization/fused_layer_norm.py:186: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+[PASS] fused_layer_norm fwd fp16  maxdiff=1.824e-03
+[PASS] fused_layer_norm bwd fp16  maxgradiff=3.255e-03 finite=True
+[PASS] fused_layer_norm fwd fp32  maxdiff=7.153e-07
+<remote>/fa-venv/lib/python3.12/site-packages/apex/normalization/fused_layer_norm.py:204: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+[PASS] fused_rms_norm fwd fp16  maxdiff=1.889e-03
+[SKIP] fast_layer_norm fwd fp16  (extension not built: toolchain asm constraint)
+[PASS] fused_adam vs torch_adam  param_maxdiff=4.768e-07 loss 2946.025879 vs 2946.025879
+[PASS] fused_sgd vs torch_sgd  param_maxdiff=0.000e+00
+
+==== 6/6 PASS ====

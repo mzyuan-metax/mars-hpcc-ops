@@ -1,0 +1,54 @@
+[PASS] rotary fwd torch.float16 max|diff|=1.40e-03
+[PASS] rotary bwd(conj) torch.float16 max|diff|=1.61e-03
+[PASS] rotary fwd torch.bfloat16 max|diff|=7.81e-03
+[PASS] rotary bwd(conj) torch.bfloat16 max|diff|=7.80e-03
+[PASS] rotary fwd torch.float32 max|diff|=2.38e-07
+[PASS] rotary bwd(conj) torch.float32 max|diff|=4.77e-07
+[PASS] xentropy fwd torch.float32 s=0.0 max|diff|=9.54e-07
+[PASS] xentropy max_log_sum_exp torch.float32 s=0.0 max|diff|=4.77e-07
+[PASS] xentropy bwd torch.float32 s=0.0 max|diff|=1.49e-07
+[PASS] xentropy fwd torch.float32 s=0.1 max|diff|=1.91e-06
+[PASS] xentropy max_log_sum_exp torch.float32 s=0.1 max|diff|=4.77e-07
+[PASS] xentropy bwd torch.float32 s=0.1 max|diff|=2.09e-07
+[PASS] xentropy fwd torch.float16 s=0.0 max|diff|=9.54e-07
+[PASS] xentropy max_log_sum_exp torch.float16 s=0.0 max|diff|=9.54e-07
+[PASS] xentropy bwd torch.float16 s=0.0 max|diff|=2.44e-04
+[PASS] xentropy fwd torch.float16 s=0.1 max|diff|=1.91e-06
+[PASS] xentropy max_log_sum_exp torch.float16 s=0.1 max|diff|=9.54e-07
+[PASS] xentropy bwd torch.float16 s=0.1 max|diff|=2.38e-04
+[PASS] xentropy fwd torch.bfloat16 s=0.0 max|diff|=9.54e-07
+[PASS] xentropy max_log_sum_exp torch.bfloat16 s=0.0 max|diff|=9.54e-07
+[PASS] xentropy bwd torch.bfloat16 s=0.0 max|diff|=1.87e-03
+[PASS] xentropy fwd torch.bfloat16 s=0.1 max|diff|=9.54e-07
+[PASS] xentropy max_log_sum_exp torch.bfloat16 s=0.1 max|diff|=9.54e-07
+[PASS] xentropy bwd torch.bfloat16 s=0.1 max|diff|=1.85e-03
+[PASS] layer_norm fwd+residual torch.float16 max|diff|=1.92e-03
+[PASS] layer_norm fwd no-residual torch.float16 max|diff|=1.89e-03
+[PASS] layer_norm bwd dx0 torch.float16 max|diff|=9.85e-04
+[PASS] layer_norm bwd dresidual==dx0 torch.float16 max|diff|=0.00e+00
+[PASS] layer_norm bwd dgamma0 torch.float16 max|diff|=1.88e-02 (tol 5.57e-01)
+[PASS] layer_norm bwd dbeta0 torch.float16 max|diff|=1.56e-02
+[PASS] layer_norm fwd+residual torch.bfloat16 max|diff|=1.54e-02
+[PASS] layer_norm fwd no-residual torch.bfloat16 max|diff|=1.56e-02
+[PASS] layer_norm bwd dx0 torch.bfloat16 max|diff|=7.85e-03
+[PASS] layer_norm bwd dresidual==dx0 torch.bfloat16 max|diff|=0.00e+00
+[PASS] layer_norm bwd dgamma0 torch.bfloat16 max|diff|=1.62e-01 (tol 5.03e-01)
+[PASS] layer_norm bwd dbeta0 torch.bfloat16 max|diff|=1.24e-01
+[PASS] fused_dense relu fwd torch.float16 max|diff|=4.89e-04
+[PASS] fused_dense relu+bias fwd torch.float16 max|diff|=9.64e-04
+[PASS] fused_dense gelu+bias fwd torch.float16 max|diff|=1.51e-03
+[PASS] fused_dense wgrad torch.float16 max|diff|=1.56e-02 (tol 2.71e-01)
+[PASS] fused_dense wgrad dbias torch.float16 max|diff|=1.15e-02
+<remote>/fa-venv/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at <remote>/mars-build/src-2.13/pytorch-mars/aten/src/ATen/cuda/CublasHandlePool.cpp:414.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[PASS] fused_dense dgrad torch.float16 max|diff|=7.04e-04
+[PASS] fused_dense dbias(gelu bwd) torch.float16 max|diff|=7.41e-03
+[PASS] fused_dense relu fwd torch.bfloat16 max|diff|=3.90e-03
+[PASS] fused_dense relu+bias fwd torch.bfloat16 max|diff|=7.65e-03
+[PASS] fused_dense gelu+bias fwd torch.bfloat16 max|diff|=1.16e-02
+[PASS] fused_dense wgrad torch.bfloat16 max|diff|=1.25e-01 (tol 2.94e-01)
+[PASS] fused_dense wgrad dbias torch.bfloat16 max|diff|=1.18e-01
+[PASS] fused_dense dgrad torch.bfloat16 max|diff|=5.04e-03
+[PASS] fused_dense dbias(gelu bwd) torch.bfloat16 max|diff|=8.85e-02
+
+TOTAL: 50 checks, 0 failed

@@ -1,0 +1,14 @@
+triton 3.6.0 | torch 2.13.0+torch2.13-hpcc3.10.2.6
+device: Mars GPU
+libtriton.mars module: OK
+HPCCBackend import: OK
+[FlagTree] Warning: Failed to load Nvidia Hint Handler: No module named 'triton.backends.nvidia'
+RESULT vector_add_float32: PASS | max|diff|=0.000e+00
+RESULT vector_add_float16: PASS | max|diff|=0.000e+00
+RESULT vector_add_bfloat16: PASS | max|diff|=0.000e+00
+RESULT sum_reduction_f32: PASS | max|diff|=1.297e-04 rel=1.256e-06
+RESULT matmul_float16: PASS | max|diff|=1.144e-04 rel=1.115e-06
+RESULT matmul_bfloat16: PASS | max|diff|=8.392e-05 rel=8.176e-07
+RESULT softmax_f32: PASS | max|diff|=3.725e-09
+RESULT atomic_add_f32: PASS | max|diff|=4.959e-05
+SUMMARY 8/8 PASS

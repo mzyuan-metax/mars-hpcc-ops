@@ -1,0 +1,108 @@
+<remote>/fa-venv/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at <remote>/mars-build/src-2.13/pytorch-mars/aten/src/ATen/cuda/CublasHandlePool.cpp:414.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+torch=2.13.0+torch2.13-hpcc3.10.2.6 device=Mars GPU
+mamba_ssm=2.2.4
+[PASS] selective_scan[torch.float32, seqlen=128] fwd out maxdiff=5.722e-06
+[PASS] selective_scan[torch.float32, seqlen=128] fwd state maxdiff=1.073e-06
+[PASS] selective_scan[torch.float32, seqlen=128] bwd du maxdiff=3.815e-06
+[PASS] selective_scan[torch.float32, seqlen=128] bwd ddelta maxdiff=1.907e-06
+[PASS] selective_scan[torch.float32, seqlen=128] bwd dA maxdiff=1.221e-04
+[PASS] selective_scan[torch.float32, seqlen=128] bwd dB maxdiff=3.815e-06
+[PASS] selective_scan[torch.float32, seqlen=128] bwd dC maxdiff=5.722e-06
+[PASS] selective_scan[torch.float32, seqlen=512] fwd out maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=512] fwd state maxdiff=8.345e-07
+[PASS] selective_scan[torch.float32, seqlen=512] bwd du maxdiff=7.629e-06
+[PASS] selective_scan[torch.float32, seqlen=512] bwd ddelta maxdiff=5.722e-06
+[PASS] selective_scan[torch.float32, seqlen=512] bwd dA maxdiff=3.662e-04
+[PASS] selective_scan[torch.float32, seqlen=512] bwd dB maxdiff=5.722e-06
+[PASS] selective_scan[torch.float32, seqlen=512] bwd dC maxdiff=1.907e-05
+[PASS] selective_scan[torch.float32, seqlen=1024] fwd out maxdiff=1.335e-05
+[PASS] selective_scan[torch.float32, seqlen=1024] fwd state maxdiff=9.537e-07
+[PASS] selective_scan[torch.float32, seqlen=1024] bwd du maxdiff=7.629e-06
+[PASS] selective_scan[torch.float32, seqlen=1024] bwd ddelta maxdiff=5.722e-06
+[PASS] selective_scan[torch.float32, seqlen=1024] bwd dA maxdiff=1.099e-03
+[PASS] selective_scan[torch.float32, seqlen=1024] bwd dB maxdiff=7.629e-06
+[PASS] selective_scan[torch.float32, seqlen=1024] bwd dC maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=2048] fwd out maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=2048] fwd state maxdiff=1.431e-06
+[PASS] selective_scan[torch.float32, seqlen=2048] bwd du maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=2048] bwd ddelta maxdiff=1.144e-05
+[PASS] selective_scan[torch.float32, seqlen=2048] bwd dA maxdiff=8.301e-03
+[PASS] selective_scan[torch.float32, seqlen=2048] bwd dB maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=2048] bwd dC maxdiff=1.335e-05
+[PASS] selective_scan[torch.float32, seqlen=3000] fwd out maxdiff=2.289e-05
+[PASS] selective_scan[torch.float32, seqlen=3000] fwd state maxdiff=9.537e-07
+[PASS] selective_scan[torch.float32, seqlen=3000] bwd du maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=3000] bwd ddelta maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=3000] bwd dA maxdiff=1.953e-03
+[PASS] selective_scan[torch.float32, seqlen=3000] bwd dB maxdiff=1.144e-05
+[PASS] selective_scan[torch.float32, seqlen=3000] bwd dC maxdiff=1.621e-05
+[PASS] selective_scan[torch.float32, seqlen=4096] fwd out maxdiff=1.907e-05
+[PASS] selective_scan[torch.float32, seqlen=4096] fwd state maxdiff=1.431e-06
+[PASS] selective_scan[torch.float32, seqlen=4096] bwd du maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=4096] bwd ddelta maxdiff=1.526e-05
+[PASS] selective_scan[torch.float32, seqlen=4096] bwd dA maxdiff=1.465e-03
+[PASS] selective_scan[torch.float32, seqlen=4096] bwd dB maxdiff=1.144e-05
+[PASS] selective_scan[torch.float32, seqlen=4096] bwd dC maxdiff=4.196e-05
+[PASS] selective_scan[torch.float16, seqlen=128] fwd out maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=128] fwd state maxdiff=1.192e-06
+[PASS] selective_scan[torch.float16, seqlen=128] bwd du maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=128] bwd ddelta maxdiff=7.812e-03
+[PASS] selective_scan[torch.float16, seqlen=128] bwd dA(rel) relerr=5.051e-04
+[PASS] selective_scan[torch.float16, seqlen=128] bwd dB maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=128] bwd dC maxdiff=1.562e-02
+[PASS] selective_scan[torch.bfloat16, seqlen=128] fwd out maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=128] fwd state maxdiff=1.907e-06
+[PASS] selective_scan[torch.bfloat16, seqlen=128] bwd du maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=128] bwd ddelta maxdiff=6.250e-02
+[PASS] selective_scan[torch.bfloat16, seqlen=128] bwd dA(rel) relerr=3.444e-04
+[PASS] selective_scan[torch.bfloat16, seqlen=128] bwd dB maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=128] bwd dC maxdiff=1.250e-01
+[PASS] selective_scan[torch.float16, seqlen=512] fwd out maxdiff=3.125e-02
+[PASS] selective_scan[torch.float16, seqlen=512] fwd state maxdiff=4.768e-07
+[PASS] selective_scan[torch.float16, seqlen=512] bwd du maxdiff=3.125e-02
+[PASS] selective_scan[torch.float16, seqlen=512] bwd ddelta maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=512] bwd dA(rel) relerr=1.468e-04
+[PASS] selective_scan[torch.float16, seqlen=512] bwd dB maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=512] bwd dC maxdiff=3.125e-02
+[PASS] selective_scan[torch.bfloat16, seqlen=512] fwd out maxdiff=2.500e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=512] fwd state maxdiff=1.431e-06
+[PASS] selective_scan[torch.bfloat16, seqlen=512] bwd du maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=512] bwd ddelta maxdiff=6.250e-02
+[PASS] selective_scan[torch.bfloat16, seqlen=512] bwd dA(rel) relerr=4.364e-03
+[PASS] selective_scan[torch.bfloat16, seqlen=512] bwd dB maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=512] bwd dC maxdiff=2.500e-01
+[PASS] selective_scan[torch.float16, seqlen=2048] fwd out maxdiff=3.125e-02
+[PASS] selective_scan[torch.float16, seqlen=2048] fwd state maxdiff=3.338e-06
+[PASS] selective_scan[torch.float16, seqlen=2048] bwd du maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=2048] bwd ddelta maxdiff=3.125e-02
+[PASS] selective_scan[torch.float16, seqlen=2048] bwd dA(rel) relerr=5.634e-04
+[PASS] selective_scan[torch.float16, seqlen=2048] bwd dB maxdiff=1.562e-02
+[PASS] selective_scan[torch.float16, seqlen=2048] bwd dC maxdiff=3.125e-02
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] fwd out maxdiff=2.500e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] fwd state maxdiff=3.338e-06
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] bwd du maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] bwd ddelta maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] bwd dA(rel) relerr=5.172e-03
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] bwd dB maxdiff=1.250e-01
+[PASS] selective_scan[torch.bfloat16, seqlen=2048] bwd dC maxdiff=2.500e-01
+[PASS] causal_conv1d[torch.float32, seqlen=256] fwd maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.float32, seqlen=256] bwd dx maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.float32, seqlen=256] bwd dweight maxdiff=7.629e-06
+[PASS] causal_conv1d[torch.float32, seqlen=256] update 
+[PASS] causal_conv1d[torch.float16, seqlen=256] fwd maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.float16, seqlen=256] bwd dx maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.float16, seqlen=256] bwd dweight maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.float16, seqlen=256] update 
+[PASS] causal_conv1d[torch.bfloat16, seqlen=256] fwd maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.bfloat16, seqlen=256] bwd dx maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.bfloat16, seqlen=256] bwd dweight maxdiff=0.000e+00
+[PASS] causal_conv1d[torch.bfloat16, seqlen=256] update 
+[PASS] module[Mamba] fwd out=(2, 32, 64)
+[PASS] module[Mamba] bwd grads 
+[PASS] module[Mamba] fp16 fwd 
+[PASS] module[Mamba2] fwd out=(2, 32, 64)
+[PASS] module[Mamba2] bwd grads 
+[PASS] module[Mamba2] fp16 fwd 
+============================================================
+RESULT: ALL PASS

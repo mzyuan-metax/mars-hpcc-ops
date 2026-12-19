@@ -1,0 +1,45 @@
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-64-32768-2-128] PASSED [ 92%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-128-4096-1-128] PASSED [ 92%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-128-4096-2-128] PASSED [ 92%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-128-8192-1-128] PASSED [ 92%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-128-8192-2-128] PASSED [ 93%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-128-32768-1-128] PASSED [ 93%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-True-True-512-576-1-128-32768-2-128] PASSED [ 93%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-16-4096-1-128] PASSED [ 94%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-16-4096-2-128] PASSED [ 94%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-16-8192-1-128] PASSED [ 94%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-16-8192-2-128] PASSED [ 94%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-16-32768-1-128] PASSED [ 95%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-16-32768-2-128] PASSED [ 95%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-32-4096-1-128] PASSED [ 95%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-32-4096-2-128] PASSED [ 95%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-32-8192-1-128] PASSED [ 96%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-32-8192-2-128] PASSED [ 96%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-32-32768-1-128] PASSED [ 96%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-32-32768-2-128] PASSED [ 96%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-64-4096-1-128] PASSED [ 97%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-64-4096-2-128] PASSED [ 97%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-64-8192-1-128] PASSED [ 97%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-64-8192-2-128] PASSED [ 97%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-64-32768-1-128] PASSED [ 98%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-64-32768-2-128] PASSED [ 98%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-128-4096-1-128] PASSED [ 98%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-128-4096-2-128] PASSED [ 98%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-128-8192-1-128] PASSED [ 99%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-128-8192-2-128] PASSED [ 99%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-128-32768-1-128] PASSED [ 99%]
+tests/test_flash_mla.py::test_flash_mla_checkin[dtype1-64-False-True-512-576-1-128-32768-2-128] PASSED [100%]
+
+==================================== ERRORS ====================================
+_______________________ ERROR at setup of test_flash_mla _______________________
+file <remote>/flash-mla-mars-src/tests/test_flash_mla.py, line 44
+  @torch.inference_mode()
+  def test_flash_mla(b, s_q, mean_sk, h_q, h_kv, d, dv, causal, varlen, block_size):
+E       fixture 'b' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, doctest_namespace, monkeypatch, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+<remote>/flash-mla-mars-src/tests/test_flash_mla.py:44
+=========================== short test summary info ============================
+ERROR tests/test_flash_mla.py::test_flash_mla
+=================== 384 passed, 1 error in 305.38s (0:05:05) ===================
