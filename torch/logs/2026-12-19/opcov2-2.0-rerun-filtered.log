@@ -1,0 +1,101 @@
+=== 2.0 attempt 1 ===
+[W ReduceAllOps.cpp:65] Warning: _aminmax is deprecated as of PyTorch 1.11 and will be removed in a future release. Use aminmax instead. This warning will only appear once per process. (function operator())
+[W TensorCompare.cpp:651] Warning: _aminmax is deprecated as of PyTorch 1.11 and will be removed in a future release. Use aminmax instead. This warning will only appear once per process. (function operator())
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [1, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [1, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[08:25:24.983][HTC][E]xnack(0x8): kernel causes atu address translation error
+[W CUDAGuardImpl.h:46] Warning: CUDA warning: an illegal memory access was encountered (function uncheckedGetDevice)
+[W CUDAGuardImpl.h:62] Warning: CUDA warning: an illegal memory access was encountered (function uncheckedSetDevice)
+[W CUDAGuardImpl.h:46] Warning: CUDA warning: an illegal memory access was encountered (function uncheckedGetDevice)
+[W CUDAGuardImpl.h:62] Warning: CUDA warning: an illegal memory access was encountered (function uncheckedSetDevice)
+CONTEXT-CORRUPT at aten::_fake_quantize_learnable_per_tensor_affine.out: CUDA error: an illegal memory access was encountered
+attempt 1 died rc=43
+=== 2.0 attempt 2 ===
+progress 200/2989
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+progress 400/2989
+[W BatchLinearAlgebra.cpp:1991] Warning: torch.lu is deprecated in favor of torch.linalg.lu_factor / torch.linalg.lu_factor_ex and will be removed in a future PyTorch release.
+LU, pivots = torch.lu(A, compute_pivots)
+should be replaced with
+LU, pivots = torch.linalg.lu_factor(A, compute_pivots)
+and
+LU, pivots, info = torch.lu(A, compute_pivots, get_infos=True)
+should be replaced with
+LU, pivots, info = torch.linalg.lu_factor_ex(A, compute_pivots) (function operator())
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [3, 3, 3, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+<remote>/opcov/run_all.sh: line 25: 3371110 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 2 died rc=139
+=== 2.0 attempt 3 ===
+<remote>/opcov/run_all.sh: line 25: 3371511 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 3 died rc=139
+=== 2.0 attempt 4 ===
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [9]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+progress 600/2989
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [9]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [], which does not match the required output shape [1]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [9]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [], which does not match the required output shape [1]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3], which does not match the required output shape [3, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W TensorImpl.h:1788] Warning: Named tensors and all their associated APIs are an experimental feature and subject to change. Please do not use them for anything important until they are released as stable. (function operator())
+[W RangeFactories.cu:253] Warning: The number of elements in the out tensor of shape [3, 3] is 9 which does not match the computed number of elements 1. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (1,). (function operator())
+[W RangeFactories.cu:253] Warning: The number of elements in the out tensor of shape [3, 3] is 9 which does not match the computed number of elements 0. Note that this may occur as a result of rounding error. The out tensor will be resized to a tensor of shape (0,). (function operator())
+progress 800/2989
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [2]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [2]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [2]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [2]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W BatchLinearAlgebra.cpp:1691] Warning: torch.cholesky is deprecated in favor of torch.linalg.cholesky and will be removed in a future PyTorch release.
+L = torch.cholesky(A)
+should be replaced with
+L = torch.linalg.cholesky(A)
+and
+U = torch.cholesky(A, upper=True)
+should be replaced with
+U = torch.linalg.cholesky(A).mH().
+This transform will produce equivalent results for all valid (symmetric positive definite) inputs. (function operator())
+[W BatchLinearAlgebra.cpp:1726] Warning: torch.cholesky is deprecated in favor of torch.linalg.cholesky and will be removed in a future PyTorch release.
+L = torch.cholesky(A)
+should be replaced with
+L = torch.linalg.cholesky(A)
+and
+U = torch.cholesky(A, upper=True)
+should be replaced with
+U = torch.linalg.cholesky(A).mH().
+This transform will produce equivalent results for all valid (symmetric positive definite) inputs. (function operator())
+<remote>/opcov/run_all.sh: line 25: 3371769 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 4 died rc=139
+=== 2.0 attempt 5 ===
+progress 1000/2989
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3], which does not match the required output shape [3, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3], which does not match the required output shape [3, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [1]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3], which does not match the required output shape []. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+[W Resize.cpp:26] Warning: An output with one or more elements was resized since it had shape [3, 3], which does not match the required output shape [2, 3]. This behavior is deprecated, and in a future PyTorch release outputs will not be resized unless they have zero elements. You can explicitly reuse an out tensor t by resizing it, inplace, to zero elements with t.resize_(0). (function _resize_output_check)
+progress 1200/2989
+[08:25:40.825][HTC][E]xnack(0x8): kernel causes atu address translation error
+[W CUDAGuardImpl.h:46] Warning: CUDA warning: an illegal memory access was encountered (function uncheckedGetDevice)
+[W CUDAGuardImpl.h:62] Warning: CUDA warning: an illegal memory access was encountered (function uncheckedSetDevice)
+progress 1400/2989
+progress 1600/2989
+progress 1800/2989
+progress 2000/2989
+progress 2200/2989
+progress 2400/2989
+progress 2600/2989
+progress 2800/2989
+SUMMARY {"aten_total": 2989, "aten_cuda_kernel": 1174, "pass": 126, "unsupported": 6, "error": 1696, "timeout": 0, "skip": 204, "resumed_done": 957}
+DONE
+[08:26:00.916][HCBLASLT][E]failed to free signal_buffer in handle destructor: -867489806
+[08:26:00.916][HCBLASLT][E]failed to free device_memory[0] in handle destructor: -867489806
+=== 2.0 summary ===
+{"aten_total": 2989, "aten_cuda_kernel": 1174, "pass": 126, "unsupported": 6, "error": 1696, "timeout": 0, "skip": 204, "resumed_done": 957}RUNALL-DONE 2.0

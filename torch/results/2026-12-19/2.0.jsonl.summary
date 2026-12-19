@@ -1,0 +1,1 @@
+{"ops_total": 3419, "ops_cuda_kernel": 1197, "aten_total": 2989, "aten_cuda_kernel": 1174, "pass": 149, "unsupported": 134, "error": 38, "timeout": 0, "skip": 109, "resumed_done": 2989}

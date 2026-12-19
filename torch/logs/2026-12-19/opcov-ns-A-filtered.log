@@ -1,0 +1,20 @@
+=== 2.0 attempt 1 ===
+  return torch.full(
+  if a.size() < required_length:
+  a.size(), storage_offset, str(shape), str(strides), required_length
+progress 3200/3419
+progress 3400/3419
+SUMMARY {"ops_total": 3419, "ops_cuda_kernel": 1197, "aten_total": 2989, "aten_cuda_kernel": 1174, "pass": 149, "unsupported": 134, "error": 38, "timeout": 0, "skip": 109, "resumed_done": 2989}
+DONE
+=== 2.0 summary ===
+{"ops_total": 3419, "ops_cuda_kernel": 1197, "aten_total": 2989, "aten_cuda_kernel": 1174, "pass": 149, "unsupported": 134, "error": 38, "timeout": 0, "skip": 109, "resumed_done": 2989}RUNALL-DONE 2.0
+=== 2.13 attempt 1 ===
+W1219 13:32:58.792000 3483438 torch/utils/flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+progress 3200/3589
+  if a.size() < required_length:
+progress 3400/3589
+[W1219 13:32:59.824560598 CUDASymmetricMemory.cu:960] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+SUMMARY {"ops_total": 3589, "ops_cuda_kernel": 1323, "aten_total": 3112, "aten_cuda_kernel": 1270, "pass": 108, "unsupported": 182, "error": 46, "timeout": 0, "skip": 141, "resumed_done": 3112}
+DONE
+=== 2.13 summary ===
+{"ops_total": 3589, "ops_cuda_kernel": 1323, "aten_total": 3112, "aten_cuda_kernel": 1270, "pass": 108, "unsupported": 182, "error": 46, "timeout": 0, "skip": 141, "resumed_done": 3112}RUNALL-DONE 2.13

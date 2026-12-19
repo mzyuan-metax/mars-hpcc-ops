@@ -1,0 +1,50 @@
+=== 2.4 attempt 1 ===
+<remote>/opcov/run_all2.sh: line 26: 3483352 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 1 ended rc=139
+=== 2.4 attempt 2 ===
+<remote>/opcov/run_all2.sh: line 26: 3483672 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 2 ended rc=139
+=== 2.4 attempt 3 ===
+<remote>/opcov/run_all2.sh: line 26: 3483845 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 3 ended rc=139
+=== 2.4 attempt 4 ===
+<remote>/opcov/run_all2.sh: line 26: 3484015 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 4 ended rc=139
+=== 2.4 attempt 5 ===
+<remote>/opcov/run_all2.sh: line 26: 3484317 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 5 ended rc=139
+=== 2.4 attempt 6 ===
+progress 3200/3537
+  if a.size() < required_length:
+progress 3400/3537
+SUMMARY {"ops_total": 3537, "ops_cuda_kernel": 1253, "aten_total": 3129, "aten_cuda_kernel": 1228, "pass": 105, "unsupported": 143, "error": 34, "timeout": 0, "skip": 111, "resumed_done": 3144}
+DONE
+=== 2.4 summary ===
+{"ops_total": 3537, "ops_cuda_kernel": 1253, "aten_total": 3129, "aten_cuda_kernel": 1228, "pass": 105, "unsupported": 143, "error": 34, "timeout": 0, "skip": 111, "resumed_done": 3144}RUNALL-DONE 2.4
+=== 2.8 attempt 1 ===
+<remote>/opcov/run_all2.sh: line 26: 3485085 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 1 ended rc=139
+=== 2.8 attempt 2 ===
+<remote>/opcov/run_all2.sh: line 26: 3485477 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 2 ended rc=139
+=== 2.8 attempt 3 ===
+<remote>/opcov/run_all2.sh: line 26: 3485710 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 3 ended rc=139
+=== 2.8 attempt 4 ===
+<remote>/opcov/run_all2.sh: line 26: 3486507 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 4 ended rc=139
+=== 2.8 attempt 5 ===
+<remote>/opcov/run_all2.sh: line 26: 3487080 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 5 ended rc=139
+=== 2.8 attempt 6 ===
+  if a.size() < required_length:
+progress 3400/3626
+progress 3600/3626
+[F1219 13:38:20.826145255 AsyncMM.cu:231] Check failed: a.scalar_type() == at::kBFloat16 (Float vs. BFloat16) 
+<remote>/opcov/run_all2.sh: line 26: 3487386 Aborted                 (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 6 ended rc=134
+=== 2.8 attempt 7 ===
+SUMMARY {"ops_total": 3626, "ops_cuda_kernel": 1292, "aten_total": 3176, "aten_cuda_kernel": 1244, "pass": 0, "unsupported": 16, "error": 2, "timeout": 0, "skip": 0, "resumed_done": 3608}
+DONE
+=== 2.8 summary ===
+{"ops_total": 3626, "ops_cuda_kernel": 1292, "aten_total": 3176, "aten_cuda_kernel": 1244, "pass": 0, "unsupported": 16, "error": 2, "timeout": 0, "skip": 0, "resumed_done": 3608}RUNALL-DONE 2.8

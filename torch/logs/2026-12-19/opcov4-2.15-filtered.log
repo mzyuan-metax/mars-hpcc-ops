@@ -1,0 +1,651 @@
+=== 2.15 attempt 1 ===
+<remote>/opcov/run_all2.sh: line 30: <remote>/opcov4/2.15.jsonl: No such file or directory
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+[10:05:26.707][HTC][E]memory violation(0x4): memory access offset is negative, out of bounds, or misaligned in kernel
+CONTEXT-CORRUPT at aten::_ctc_loss_backward: CUDA error: an illegal memory access was encountered
+attempt 1 ended rc=43
+=== 2.15 attempt 2 ===
+[10:05:53.661][HTC][E]memory violation(0x4): memory access offset is negative, out of bounds, or misaligned in kernel
+CONTEXT-CORRUPT at aten::_ctc_loss_backward.out: CUDA error: an illegal memory access was encountered
+attempt 2 ended rc=43
+=== 2.15 attempt 3 ===
+<remote>/opcov/run_all2.sh: line 26: 3411691 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 3 ended rc=139
+=== 2.15 attempt 4 ===
+<remote>/opcov/run_all2.sh: line 26: 3411776 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 4 ended rc=139
+=== 2.15 attempt 5 ===
+[10:07:26.574][HTC][E]memory violation(0x4): memory access offset is negative, out of bounds, or misaligned in kernel
+CONTEXT-CORRUPT at aten::_embedding_bag_dense_backward: CUDA error: an illegal memory access was encountered
+attempt 5 ended rc=43
+=== 2.15 attempt 6 ===
+[10:07:53.898][HTC][E]memory violation(0x4): memory access offset is negative, out of bounds, or misaligned in kernel
+  return self._op(*args, **kwargs)
+CONTEXT-CORRUPT at aten::_embedding_bag_dense_backward.out: CUDA error: an illegal memory access was encountered
+attempt 6 ended rc=43
+=== 2.15 attempt 7 ===
+progress 200/3122
+  return self._op(*args, **kwargs)
+progress 400/3122
+  return self._op(*args, **kwargs)
+<remote>/opcov/run_all2.sh: line 26: 3412099 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 7 ended rc=139
+=== 2.15 attempt 8 ===
+<remote>/opcov/run_all2.sh: line 26: 3412247 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 8 ended rc=139
+=== 2.15 attempt 9 ===
+<remote>/opcov/run_all2.sh: line 26: 3412396 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 9 ended rc=139
+=== 2.15 attempt 10 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+LU, pivots = torch.lu(A, compute_pivots)
+should be replaced with
+LU, pivots = torch.linalg.lu_factor(A, compute_pivots)
+and
+LU, pivots, info = torch.lu(A, compute_pivots, get_infos=True)
+should be replaced with
+LU, pivots, info = torch.linalg.lu_factor_ex(A, compute_pivots) (Triggered internally at <build>/torch-2.15/aten/src/ATen/native/BatchLinearAlgebra.cpp:2052.)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 600/3122
+<remote>/opcov/run_all2.sh: line 26: 3412544 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 10 ended rc=139
+=== 2.15 attempt 11 ===
+<remote>/opcov/run_all2.sh: line 26: 3412647 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 11 ended rc=139
+=== 2.15 attempt 12 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<remote>/opcov/run_all2.sh: line 26: 3412732 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 12 ended rc=139
+=== 2.15 attempt 13 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `` failed.
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7fce5ad7d88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7fce5b0ff042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7fce5b14e333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x8d4a35 (0x7fce3a66aa35 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x1bd1e8e (0x7fce3b967e8e in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x1a47151 (0x7fce4c1cc151 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x7fce4c1cd8d8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x154 (0x7fce4d065214 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x15bc (0x7fce4c5aab2c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x2e361c1 (0x7fce4d5bb1c1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x10c (0x7fce4caa582c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x2b3e114 (0x7fce4d2c3114 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1ee (0x7fce4cb498be in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0xc3 (0x7fce4c591cd3 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x2f9ab1d (0x7fce4d71fb1d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: at::_ops::to_device::call(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x1b1 (0x7fce4cd2ece1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x1092b98 (0x7fce56951b98 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #17: <unknown function> + 0x10994cc (0x7fce569584cc in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #18: <unknown function> + 0x9d2261 (0x7fce56291261 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #19: <unknown function> + 0x21bc08 (0x561ff9551c08 in <build>/venv-2.15/bin/python)
+frame #20: _PyObject_MakeTpCall + 0x2cc (0x561ff953517c in <build>/venv-2.15/bin/python)
+frame #21: <unknown function> + 0x112b23 (0x561ff9448b23 in <build>/venv-2.15/bin/python)
+frame #22: PyEval_EvalCode + 0xa1 (0x561ff95e61a1 in <build>/venv-2.15/bin/python)
+frame #23: <unknown function> + 0x2ea8ca (0x561ff96208ca in <build>/venv-2.15/bin/python)
+frame #24: <unknown function> + 0x2e5585 (0x561ff961b585 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2e2620 (0x561ff9618620 in <build>/venv-2.15/bin/python)
+frame #26: _PyRun_SimpleFileObject + 0x1ce (0x561ff96182be in <build>/venv-2.15/bin/python)
+frame #27: _PyRun_AnyFileObject + 0x44 (0x561ff9617fe4 in <build>/venv-2.15/bin/python)
+frame #28: Py_RunMain + 0x3a2 (0x561ff9614eb2 in <build>/venv-2.15/bin/python)
+frame #29: Py_BytesMain + 0x37 (0x561ff95d0247 in <build>/venv-2.15/bin/python)
+frame #30: <unknown function> + 0x29d90 (0x7fce5ca86d90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #31: __libc_start_main + 0x80 (0x7fce5ca86e40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #32: <unknown function> + 0x29a0ed (0x561ff95d00ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return torch.tensor([0, 1, 2], dtype=torch.int64, device="cuda")
+CONTEXT-CORRUPT at aten::_unsafe_index_put: CUDA error: device-side assert triggered
+attempt 13 ended rc=43
+=== 2.15 attempt 14 ===
+progress 800/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 1000/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [0,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [1,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+CONTEXT-CORRUPT at aten::bernoulli: CUDA error: device-side assert triggered
+attempt 14 ended rc=43
+=== 2.15 attempt 15 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [0,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+CONTEXT-CORRUPT at aten::bernoulli.Tensor: CUDA error: device-side assert triggered
+attempt 15 ended rc=43
+=== 2.15 attempt 16 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [0,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+CONTEXT-CORRUPT at aten::bernoulli.Tensor_out: CUDA error: device-side assert triggered
+attempt 16 ended rc=43
+=== 2.15 attempt 17 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [0,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [1,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+CONTEXT-CORRUPT at aten::bernoulli.out: CUDA error: device-side assert triggered
+attempt 17 ended rc=43
+=== 2.15 attempt 18 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/DistributionTemplates.h:689: operator(): block: [0,0,0], thread: [1,0,0] Assertion `0 <= p4 && p4 <= 1` failed.
+CONTEXT-CORRUPT at aten::bernoulli_.Tensor: CUDA error: device-side assert triggered
+attempt 18 ended rc=43
+=== 2.15 attempt 19 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<remote>/opcov/run_all2.sh: line 26: 3413485 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 19 ended rc=139
+=== 2.15 attempt 20 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 1200/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 1400/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<remote>/opcov/run_all2.sh: line 26: 3413572 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 20 ended rc=139
+=== 2.15 attempt 21 ===
+<remote>/opcov/run_all2.sh: line 26: 3413657 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 21 ended rc=139
+=== 2.15 attempt 22 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 1600/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `` failed.
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7fda0c2cb88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7fda0c35d042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7fda0c3ac333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x8d4a35 (0x7fd9eb86aa35 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x1bd1e8e (0x7fd9ecb67e8e in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x1a47151 (0x7fd9fd3cc151 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x7fd9fd3cd8d8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x154 (0x7fd9fe265214 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x15bc (0x7fd9fd7aab2c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x2e361c1 (0x7fd9fe7bb1c1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x10c (0x7fd9fdca582c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x2b3e114 (0x7fd9fe4c3114 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1ee (0x7fd9fdd498be in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0xc3 (0x7fd9fd791cd3 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x2f9ab1d (0x7fd9fe91fb1d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: at::_ops::to_device::call(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x1b1 (0x7fd9fdf2ece1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x1092b98 (0x7fda07b51b98 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #17: <unknown function> + 0x10994cc (0x7fda07b584cc in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #18: <unknown function> + 0x9d2261 (0x7fda07491261 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #19: <unknown function> + 0x21bc08 (0x55a59c08fc08 in <build>/venv-2.15/bin/python)
+frame #20: _PyObject_MakeTpCall + 0x2cc (0x55a59c07317c in <build>/venv-2.15/bin/python)
+frame #21: <unknown function> + 0x112b23 (0x55a59bf86b23 in <build>/venv-2.15/bin/python)
+frame #22: PyEval_EvalCode + 0xa1 (0x55a59c1241a1 in <build>/venv-2.15/bin/python)
+frame #23: <unknown function> + 0x2ea8ca (0x55a59c15e8ca in <build>/venv-2.15/bin/python)
+frame #24: <unknown function> + 0x2e5585 (0x55a59c159585 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2e2620 (0x55a59c156620 in <build>/venv-2.15/bin/python)
+frame #26: _PyRun_SimpleFileObject + 0x1ce (0x55a59c1562be in <build>/venv-2.15/bin/python)
+frame #27: _PyRun_AnyFileObject + 0x44 (0x55a59c155fe4 in <build>/venv-2.15/bin/python)
+frame #28: Py_RunMain + 0x3a2 (0x55a59c152eb2 in <build>/venv-2.15/bin/python)
+frame #29: Py_BytesMain + 0x37 (0x55a59c10e247 in <build>/venv-2.15/bin/python)
+frame #30: <unknown function> + 0x29d90 (0x7fda0dcf8d90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #31: __libc_start_main + 0x80 (0x7fda0dcf8e40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #32: <unknown function> + 0x29a0ed (0x55a59c10e0ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return torch.tensor([0, 1, 2], dtype=torch.int64, device="cuda")
+CONTEXT-CORRUPT at aten::index_put: CUDA error: device-side assert triggered
+attempt 22 ended rc=43
+=== 2.15 attempt 23 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `` failed.
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7f41a4f7d88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7f41a52b7042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7f41a5306333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x8d4a35 (0x7f418486aa35 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x1bd1e8e (0x7f4185b67e8e in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x1a47151 (0x7f41963cc151 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x7f41963cd8d8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x154 (0x7f4197265214 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x15bc (0x7f41967aab2c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x2e361c1 (0x7f41977bb1c1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x10c (0x7f4196ca582c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x2b3e114 (0x7f41974c3114 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1ee (0x7f4196d498be in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0xc3 (0x7f4196791cd3 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x2f9ab1d (0x7f419791fb1d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: at::_ops::to_device::call(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x1b1 (0x7f4196f2ece1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x1092b98 (0x7f41a0b51b98 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #17: <unknown function> + 0x10994cc (0x7f41a0b584cc in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #18: <unknown function> + 0x9d2261 (0x7f41a0491261 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #19: <unknown function> + 0x21bc08 (0x563672bbdc08 in <build>/venv-2.15/bin/python)
+frame #20: _PyObject_MakeTpCall + 0x2cc (0x563672ba117c in <build>/venv-2.15/bin/python)
+frame #21: <unknown function> + 0x112b23 (0x563672ab4b23 in <build>/venv-2.15/bin/python)
+frame #22: PyEval_EvalCode + 0xa1 (0x563672c521a1 in <build>/venv-2.15/bin/python)
+frame #23: <unknown function> + 0x2ea8ca (0x563672c8c8ca in <build>/venv-2.15/bin/python)
+frame #24: <unknown function> + 0x2e5585 (0x563672c87585 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2e2620 (0x563672c84620 in <build>/venv-2.15/bin/python)
+frame #26: _PyRun_SimpleFileObject + 0x1ce (0x563672c842be in <build>/venv-2.15/bin/python)
+frame #27: _PyRun_AnyFileObject + 0x44 (0x563672c83fe4 in <build>/venv-2.15/bin/python)
+frame #28: Py_RunMain + 0x3a2 (0x563672c80eb2 in <build>/venv-2.15/bin/python)
+frame #29: Py_BytesMain + 0x37 (0x563672c3c247 in <build>/venv-2.15/bin/python)
+frame #30: <unknown function> + 0x29d90 (0x7f41a6c0ad90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #31: __libc_start_main + 0x80 (0x7f41a6c0ae40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #32: <unknown function> + 0x29a0ed (0x563672c3c0ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return torch.tensor([0, 1, 2], dtype=torch.int64, device="cuda")
+CONTEXT-CORRUPT at aten::index_put.out: CUDA error: device-side assert triggered
+attempt 23 ended rc=43
+=== 2.15 attempt 24 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `` failed.
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7feb81acb88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7feb81b5d042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7feb81bac333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x8d4a35 (0x7feb6106aa35 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x1bd1e8e (0x7feb62367e8e in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x1a47151 (0x7feb72bcc151 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x7feb72bcd8d8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x154 (0x7feb73a65214 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x15bc (0x7feb72faab2c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x2e361c1 (0x7feb73fbb1c1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x10c (0x7feb734a582c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x2b3e114 (0x7feb73cc3114 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1ee (0x7feb735498be in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0xc3 (0x7feb72f91cd3 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x2f9ab1d (0x7feb7411fb1d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: at::_ops::to_device::call(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x1b1 (0x7feb7372ece1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x1092b98 (0x7feb7d351b98 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #17: <unknown function> + 0x10994cc (0x7feb7d3584cc in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #18: <unknown function> + 0x9d2261 (0x7feb7cc91261 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #19: <unknown function> + 0x21bc08 (0x564ac88dac08 in <build>/venv-2.15/bin/python)
+frame #20: _PyObject_MakeTpCall + 0x2cc (0x564ac88be17c in <build>/venv-2.15/bin/python)
+frame #21: <unknown function> + 0x112b23 (0x564ac87d1b23 in <build>/venv-2.15/bin/python)
+frame #22: PyEval_EvalCode + 0xa1 (0x564ac896f1a1 in <build>/venv-2.15/bin/python)
+frame #23: <unknown function> + 0x2ea8ca (0x564ac89a98ca in <build>/venv-2.15/bin/python)
+frame #24: <unknown function> + 0x2e5585 (0x564ac89a4585 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2e2620 (0x564ac89a1620 in <build>/venv-2.15/bin/python)
+frame #26: _PyRun_SimpleFileObject + 0x1ce (0x564ac89a12be in <build>/venv-2.15/bin/python)
+frame #27: _PyRun_AnyFileObject + 0x44 (0x564ac89a0fe4 in <build>/venv-2.15/bin/python)
+frame #28: Py_RunMain + 0x3a2 (0x564ac899deb2 in <build>/venv-2.15/bin/python)
+frame #29: Py_BytesMain + 0x37 (0x564ac8959247 in <build>/venv-2.15/bin/python)
+frame #30: <unknown function> + 0x29d90 (0x7feb83526d90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #31: __libc_start_main + 0x80 (0x7feb83526e40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #32: <unknown function> + 0x29a0ed (0x564ac89590ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return torch.tensor([0, 1, 2], dtype=torch.int64, device="cuda")
+CONTEXT-CORRUPT at aten::index_put_: CUDA error: device-side assert triggered
+attempt 24 ended rc=43
+=== 2.15 attempt 25 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 1800/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+Note that torch.linalg.lu_solve has its arguments reversed.
+X = torch.lu_solve(B, LU, pivots)
+should be replaced with
+X = torch.linalg.lu_solve(LU, pivots, B) (Triggered internally at <build>/torch-2.15/aten/src/ATen/native/BatchLinearAlgebra.cpp:2209.)
+  return self._op(*args, **kwargs)
+Note that torch.linalg.lu_solve has its arguments reversed.
+X = torch.lu_solve(B, LU, pivots)
+should be replaced with
+X = torch.linalg.lu_solve(LU, pivots, B) (Triggered internally at <build>/torch-2.15/aten/src/ATen/native/BatchLinearAlgebra.cpp:2221.)
+  return self._op(*args, **kwargs)
+progress 2000/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<build>/torch-2.15/aten/src/ATen/native/cuda/MultinomialKernel.cu:60: renormRowsL1: block: [2,0,0], thread: [0,0,0] Assertion `!(val < zero)` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/MultinomialKernel.cu:60: renormRowsL1: block: [2,0,0], thread: [2,0,0] Assertion `!(val < zero)` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/MultinomialKernel.cu:60: renormRowsL1: block: [1,0,0], thread: [0,0,0] Assertion `!(val < zero)` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/MultinomialKernel.cu:60: renormRowsL1: block: [1,0,0], thread: [2,0,0] Assertion `!(val < zero)` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/MultinomialKernel.cu:60: renormRowsL1: block: [0,0,0], thread: [0,0,0] Assertion `!(val < zero)` failed.
+CONTEXT-CORRUPT at aten::multinomial: CUDA error: device-side assert triggered
+attempt 25 ended rc=43
+=== 2.15 attempt 26 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 2200/3122
+  return self._op(*args, **kwargs)
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `normal expects all elements of std >= 0.0` failed.
+CONTEXT-CORRUPT at aten::normal.Tensor_Tensor: CUDA error: device-side assert triggered
+attempt 26 ended rc=43
+=== 2.15 attempt 27 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `normal expects all elements of std >= 0.0` failed.
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7fe54dd7d88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7fe54eacd042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7fe54eb1c333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x49892e1 (0x7fe53131f2e1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x4b9420d (0x7fe53152a20d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: at::_ops::add__Tensor::call(at::Tensor&, at::Tensor const&, c10::Scalar const&) + 0x156 (0x7fe53fa97ac6 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: <unknown function> + 0x1a71152 (0x7fe53edf6152 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::native::normal_out(at::Tensor const&, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0x51 (0x7fe53edea881 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: <unknown function> + 0x4a0d175 (0x7fe5313a3175 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #9: <unknown function> + 0x4a0ddbd (0x7fe5313a3dbd in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #10: at::_ops::normal_Tensor_Tensor_out::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xda (0x7fe53f87c2ba in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x58efb6a (0x7fe542c74b6a in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::normal_Tensor_Tensor_out::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xda (0x7fe53f87c2ba in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: <unknown function> + 0x4fac4e1 (0x7fe5423314e1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x4ff0ca6 (0x7fe542375ca6 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: <unknown function> + 0x6533270 (0x7fe5438b8270 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0xd2bc9c (0x7fe5491eac9c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #17: <unknown function> + 0xd2c1f8 (0x7fe5491eb1f8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #18: <unknown function> + 0xbef1f2 (0x7fe5490ae1f2 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #19: <unknown function> + 0x49ff73 (0x7fe54895ef73 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #20: <unknown function> + 0x211f0b (0x559273db8f0b in <build>/venv-2.15/bin/python)
+frame #21: _PyObject_Call + 0x12b (0x559273dd411b in <build>/venv-2.15/bin/python)
+frame #22: <unknown function> + 0x1136f0 (0x559273cba6f0 in <build>/venv-2.15/bin/python)
+frame #23: _PyObject_FastCallDictTstate + 0x292 (0x559273da8c12 in <build>/venv-2.15/bin/python)
+frame #24: _PyObject_Call_Prepend + 0x69 (0x559273dd1639 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2f70cb (0x559273e9e0cb in <build>/venv-2.15/bin/python)
+frame #26: _PyObject_Call + 0xb5 (0x559273dd40a5 in <build>/venv-2.15/bin/python)
+frame #27: <unknown function> + 0x1136f0 (0x559273cba6f0 in <build>/venv-2.15/bin/python)
+frame #28: PyEval_EvalCode + 0xa1 (0x559273e571a1 in <build>/venv-2.15/bin/python)
+frame #29: <unknown function> + 0x2ea8ca (0x559273e918ca in <build>/venv-2.15/bin/python)
+frame #30: <unknown function> + 0x2e5585 (0x559273e8c585 in <build>/venv-2.15/bin/python)
+frame #31: <unknown function> + 0x2e2620 (0x559273e89620 in <build>/venv-2.15/bin/python)
+frame #32: _PyRun_SimpleFileObject + 0x1ce (0x559273e892be in <build>/venv-2.15/bin/python)
+frame #33: _PyRun_AnyFileObject + 0x44 (0x559273e88fe4 in <build>/venv-2.15/bin/python)
+frame #34: Py_RunMain + 0x3a2 (0x559273e85eb2 in <build>/venv-2.15/bin/python)
+frame #35: Py_BytesMain + 0x37 (0x559273e41247 in <build>/venv-2.15/bin/python)
+frame #36: <unknown function> + 0x29d90 (0x7fe54f776d90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #37: __libc_start_main + 0x80 (0x7fe54f776e40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #38: <unknown function> + 0x29a0ed (0x559273e410ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return self._op(*args, **kwargs)
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7fe54dd7d88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7fe54eacd042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7fe54eb1c333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x2fa65 (0x7fe54eaeda65 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #4: <unknown function> + 0x4a0d1af (0x7fe5313a31af in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x4a0ddbd (0x7fe5313a3dbd in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #6: at::_ops::normal_Tensor_Tensor_out::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xda (0x7fe53f87c2ba in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: <unknown function> + 0x58efb6a (0x7fe542c74b6a in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::_ops::normal_Tensor_Tensor_out::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xda (0x7fe53f87c2ba in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x4fac4e1 (0x7fe5423314e1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: <unknown function> + 0x4ff0ca6 (0x7fe542375ca6 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x6533270 (0x7fe5438b8270 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: <unknown function> + 0xd2bc9c (0x7fe5491eac9c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #13: <unknown function> + 0xd2c1f8 (0x7fe5491eb1f8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #14: <unknown function> + 0xbef1f2 (0x7fe5490ae1f2 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #15: <unknown function> + 0x49ff73 (0x7fe54895ef73 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #16: <unknown function> + 0x211f0b (0x559273db8f0b in <build>/venv-2.15/bin/python)
+frame #17: _PyObject_Call + 0x12b (0x559273dd411b in <build>/venv-2.15/bin/python)
+frame #18: <unknown function> + 0x1136f0 (0x559273cba6f0 in <build>/venv-2.15/bin/python)
+frame #19: _PyObject_FastCallDictTstate + 0x292 (0x559273da8c12 in <build>/venv-2.15/bin/python)
+frame #20: _PyObject_Call_Prepend + 0x69 (0x559273dd1639 in <build>/venv-2.15/bin/python)
+frame #21: <unknown function> + 0x2f70cb (0x559273e9e0cb in <build>/venv-2.15/bin/python)
+frame #22: _PyObject_Call + 0xb5 (0x559273dd40a5 in <build>/venv-2.15/bin/python)
+frame #23: <unknown function> + 0x1136f0 (0x559273cba6f0 in <build>/venv-2.15/bin/python)
+frame #24: PyEval_EvalCode + 0xa1 (0x559273e571a1 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2ea8ca (0x559273e918ca in <build>/venv-2.15/bin/python)
+frame #26: <unknown function> + 0x2e5585 (0x559273e8c585 in <build>/venv-2.15/bin/python)
+frame #27: <unknown function> + 0x2e2620 (0x559273e89620 in <build>/venv-2.15/bin/python)
+frame #28: _PyRun_SimpleFileObject + 0x1ce (0x559273e892be in <build>/venv-2.15/bin/python)
+frame #29: _PyRun_AnyFileObject + 0x44 (0x559273e88fe4 in <build>/venv-2.15/bin/python)
+frame #30: Py_RunMain + 0x3a2 (0x559273e85eb2 in <build>/venv-2.15/bin/python)
+frame #31: Py_BytesMain + 0x37 (0x559273e41247 in <build>/venv-2.15/bin/python)
+frame #32: <unknown function> + 0x29d90 (0x7fe54f776d90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #33: __libc_start_main + 0x80 (0x7fe54f776e40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #34: <unknown function> + 0x29a0ed (0x559273e410ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return self._op(*args, **kwargs)
+CONTEXT-CORRUPT at aten::normal.Tensor_Tensor_out: CUDA error: device-side assert triggered
+attempt 27 ended rc=43
+=== 2.15 attempt 28 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `normal expects all elements of std >= 0.0` failed.
+CONTEXT-CORRUPT at aten::normal.float_Tensor: CUDA error: device-side assert triggered
+attempt 28 ended rc=43
+=== 2.15 attempt 29 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/TensorCompare.cu:131: _assert_async_cuda_kernel: block: [0,0,0], thread: [0,0,0] Assertion `normal expects all elements of std >= 0.0` failed.
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7fc166d7d88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7fc167097042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7fc1670e6333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x49892e1 (0x7fc14a71f2e1 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0x4b9420d (0x7fc14a92a20d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: at::_ops::add__Tensor::call(at::Tensor&, at::Tensor const&, c10::Scalar const&) + 0x156 (0x7fc158e97ac6 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: <unknown function> + 0x1a70bdf (0x7fc1581f5bdf in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: at::native::normal_out(double, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0x4b (0x7fc1581ea7db in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: <unknown function> + 0x4a0cca4 (0x7fc14a7a2ca4 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #9: <unknown function> + 0x4a0dee9 (0x7fc14a7a3ee9 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #10: at::_ops::normal_float_Tensor_out::redispatch(c10::DispatchKeySet, double, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xdf (0x7fc158c7c57f in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x58efa2d (0x7fc15c074a2d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: at::_ops::normal_float_Tensor_out::redispatch(c10::DispatchKeySet, double, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xdf (0x7fc158c7c57f in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #13: <unknown function> + 0x4fac162 (0x7fc15b731162 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #14: <unknown function> + 0x4ff0e6a (0x7fc15b775e6a in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #15: <unknown function> + 0x6533270 (0x7fc15ccb8270 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0xd2bc9c (0x7fc1625eac9c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #17: <unknown function> + 0xd2c1f8 (0x7fc1625eb1f8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #18: <unknown function> + 0xbef1f2 (0x7fc1624ae1f2 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #19: <unknown function> + 0x49ff73 (0x7fc161d5ef73 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #20: <unknown function> + 0x211f0b (0x5601989c2f0b in <build>/venv-2.15/bin/python)
+frame #21: _PyObject_Call + 0x12b (0x5601989de11b in <build>/venv-2.15/bin/python)
+frame #22: <unknown function> + 0x1136f0 (0x5601988c46f0 in <build>/venv-2.15/bin/python)
+frame #23: _PyObject_FastCallDictTstate + 0x292 (0x5601989b2c12 in <build>/venv-2.15/bin/python)
+frame #24: _PyObject_Call_Prepend + 0x69 (0x5601989db639 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2f70cb (0x560198aa80cb in <build>/venv-2.15/bin/python)
+frame #26: _PyObject_Call + 0xb5 (0x5601989de0a5 in <build>/venv-2.15/bin/python)
+frame #27: <unknown function> + 0x1136f0 (0x5601988c46f0 in <build>/venv-2.15/bin/python)
+frame #28: PyEval_EvalCode + 0xa1 (0x560198a611a1 in <build>/venv-2.15/bin/python)
+frame #29: <unknown function> + 0x2ea8ca (0x560198a9b8ca in <build>/venv-2.15/bin/python)
+frame #30: <unknown function> + 0x2e5585 (0x560198a96585 in <build>/venv-2.15/bin/python)
+frame #31: <unknown function> + 0x2e2620 (0x560198a93620 in <build>/venv-2.15/bin/python)
+frame #32: _PyRun_SimpleFileObject + 0x1ce (0x560198a932be in <build>/venv-2.15/bin/python)
+frame #33: _PyRun_AnyFileObject + 0x44 (0x560198a92fe4 in <build>/venv-2.15/bin/python)
+frame #34: Py_RunMain + 0x3a2 (0x560198a8feb2 in <build>/venv-2.15/bin/python)
+frame #35: Py_BytesMain + 0x37 (0x560198a4b247 in <build>/venv-2.15/bin/python)
+frame #36: <unknown function> + 0x29d90 (0x7fc1689efd90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #37: __libc_start_main + 0x80 (0x7fc1689efe40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #38: <unknown function> + 0x29a0ed (0x560198a4b0ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return self._op(*args, **kwargs)
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+
+Exception raised from SetDevice at <build>/torch-2.15/c10/cuda/CUDAFunctions.cpp:333 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xac (0x7fc166d7d88c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xf042 (0x7fc167097042 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0xc3 (0x7fc1670e6333 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #3: <unknown function> + 0x2fa65 (0x7fc1670b7a65 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #4: <unknown function> + 0x4a0ccde (0x7fc14a7a2cde in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x4a0dee9 (0x7fc14a7a3ee9 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #6: at::_ops::normal_float_Tensor_out::redispatch(c10::DispatchKeySet, double, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xdf (0x7fc158c7c57f in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #7: <unknown function> + 0x58efa2d (0x7fc15c074a2d in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #8: at::_ops::normal_float_Tensor_out::redispatch(c10::DispatchKeySet, double, at::Tensor const&, std::optional<at::Generator>, at::Tensor&) + 0xdf (0x7fc158c7c57f in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x4fac162 (0x7fc15b731162 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #10: <unknown function> + 0x4ff0e6a (0x7fc15b775e6a in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x6533270 (0x7fc15ccb8270 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #12: <unknown function> + 0xd2bc9c (0x7fc1625eac9c in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #13: <unknown function> + 0xd2c1f8 (0x7fc1625eb1f8 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #14: <unknown function> + 0xbef1f2 (0x7fc1624ae1f2 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #15: <unknown function> + 0x49ff73 (0x7fc161d5ef73 in <build>/venv-2.15/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #16: <unknown function> + 0x211f0b (0x5601989c2f0b in <build>/venv-2.15/bin/python)
+frame #17: _PyObject_Call + 0x12b (0x5601989de11b in <build>/venv-2.15/bin/python)
+frame #18: <unknown function> + 0x1136f0 (0x5601988c46f0 in <build>/venv-2.15/bin/python)
+frame #19: _PyObject_FastCallDictTstate + 0x292 (0x5601989b2c12 in <build>/venv-2.15/bin/python)
+frame #20: _PyObject_Call_Prepend + 0x69 (0x5601989db639 in <build>/venv-2.15/bin/python)
+frame #21: <unknown function> + 0x2f70cb (0x560198aa80cb in <build>/venv-2.15/bin/python)
+frame #22: _PyObject_Call + 0xb5 (0x5601989de0a5 in <build>/venv-2.15/bin/python)
+frame #23: <unknown function> + 0x1136f0 (0x5601988c46f0 in <build>/venv-2.15/bin/python)
+frame #24: PyEval_EvalCode + 0xa1 (0x560198a611a1 in <build>/venv-2.15/bin/python)
+frame #25: <unknown function> + 0x2ea8ca (0x560198a9b8ca in <build>/venv-2.15/bin/python)
+frame #26: <unknown function> + 0x2e5585 (0x560198a96585 in <build>/venv-2.15/bin/python)
+frame #27: <unknown function> + 0x2e2620 (0x560198a93620 in <build>/venv-2.15/bin/python)
+frame #28: _PyRun_SimpleFileObject + 0x1ce (0x560198a932be in <build>/venv-2.15/bin/python)
+frame #29: _PyRun_AnyFileObject + 0x44 (0x560198a92fe4 in <build>/venv-2.15/bin/python)
+frame #30: Py_RunMain + 0x3a2 (0x560198a8feb2 in <build>/venv-2.15/bin/python)
+frame #31: Py_BytesMain + 0x37 (0x560198a4b247 in <build>/venv-2.15/bin/python)
+frame #32: <unknown function> + 0x29d90 (0x7fc1689efd90 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #33: __libc_start_main + 0x80 (0x7fc1689efe40 in /lib/x86_64-linux-gnu/libc.so.6)
+frame #34: <unknown function> + 0x29a0ed (0x560198a4b0ed in <build>/venv-2.15/bin/python)
+ (Triggered internally at <build>/torch-2.15/c10/cuda/impl/CUDAGuardImpl.h:69.)
+  return self._op(*args, **kwargs)
+CONTEXT-CORRUPT at aten::normal.float_Tensor_out: CUDA error: device-side assert triggered
+attempt 29 ended rc=43
+=== 2.15 attempt 30 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+<build>/torch-2.15/aten/src/ATen/native/cuda/Distributions.cu:49: operator(): block: [0,0,0], thread: [2,0,0] Assertion `lambda >= 0 && "invalid Poisson rate, expected rate to be non-negative"` failed.
+CONTEXT-CORRUPT at aten::poisson: CUDA error: device-side assert triggered
+attempt 30 ended rc=43
+=== 2.15 attempt 31 ===
+<build>/torch-2.15/aten/src/ATen/native/cuda/Distributions.cu:49: operator(): block: [0,0,0], thread: [0,0,0] Assertion `lambda >= 0 && "invalid Poisson rate, expected rate to be non-negative"` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/Distributions.cu:49: operator(): block: [0,0,0], thread: [1,0,0] Assertion `lambda >= 0 && "invalid Poisson rate, expected rate to be non-negative"` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/Distributions.cu:49: operator(): block: [0,0,0], thread: [3,0,0] Assertion `lambda >= 0 && "invalid Poisson rate, expected rate to be non-negative"` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/Distributions.cu:49: operator(): block: [0,0,0], thread: [6,0,0] Assertion `lambda >= 0 && "invalid Poisson rate, expected rate to be non-negative"` failed.
+<build>/torch-2.15/aten/src/ATen/native/cuda/Distributions.cu:49: operator(): block: [0,0,0], thread: [8,0,0] Assertion `lambda >= 0 && "invalid Poisson rate, expected rate to be non-negative"` failed.
+CONTEXT-CORRUPT at aten::poisson.out: CUDA error: device-side assert triggered
+attempt 31 ended rc=43
+=== 2.15 attempt 32 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 2400/3122
+<remote>/opcov/run_all2.sh: line 26: 3414649 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 32 ended rc=139
+=== 2.15 attempt 33 ===
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 2600/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+progress 2800/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+torch.linalg.solve_triangular has its arguments reversed and does not return a copy of one of the inputs.
+X = torch.triangular_solve(B, A).solution
+should be replaced with
+X = torch.linalg.solve_triangular(A, B). (Triggered internally at <build>/torch-2.15/aten/src/ATen/native/BatchLinearAlgebra.cpp:2252.)
+  return self._op(*args, **kwargs)
+progress 3000/3122
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+  return self._op(*args, **kwargs)
+SUMMARY {"aten_total": 3122, "aten_cuda_kernel": 1278, "pass": 534, "unsupported": 39, "error": 126, "timeout": 0, "skip": 1, "resumed_done": 2422}
+DONE
+=== 2.15 summary ===
+{"aten_total": 3122, "aten_cuda_kernel": 1278, "pass": 534, "unsupported": 39, "error": 126, "timeout": 0, "skip": 1, "resumed_done": 2422}RUNALL-DONE 2.15

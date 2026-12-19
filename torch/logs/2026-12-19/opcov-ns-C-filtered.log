@@ -1,0 +1,62 @@
+=== 2.6 attempt 1 ===
+<remote>/opcov/run_all2.sh: line 26: 3483588 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 1 ended rc=139
+=== 2.6 attempt 2 ===
+<remote>/opcov/run_all2.sh: line 26: 3483760 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 2 ended rc=139
+=== 2.6 attempt 3 ===
+<remote>/opcov/run_all2.sh: line 26: 3483931 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 3 ended rc=139
+=== 2.6 attempt 4 ===
+<remote>/opcov/run_all2.sh: line 26: 3484233 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 4 ended rc=139
+=== 2.6 attempt 5 ===
+<remote>/opcov/run_all2.sh: line 26: 3484600 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 5 ended rc=139
+=== 2.6 attempt 6 ===
+progress 3200/3578
+  if a.size() < required_length:
+progress 3400/3578
+SUMMARY {"ops_total": 3578, "ops_cuda_kernel": 1259, "aten_total": 3155, "aten_cuda_kernel": 1232, "pass": 104, "unsupported": 158, "error": 35, "timeout": 0, "skip": 111, "resumed_done": 3170}
+DONE
+=== 2.6 summary ===
+{"ops_total": 3578, "ops_cuda_kernel": 1259, "aten_total": 3155, "aten_cuda_kernel": 1232, "pass": 104, "unsupported": 158, "error": 35, "timeout": 0, "skip": 111, "resumed_done": 3170}RUNALL-DONE 2.6
+=== 2.10 attempt 1 ===
+<remote>/opcov/run_all2.sh: line 26: 3485315 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 1 ended rc=139
+=== 2.10 attempt 2 ===
+<remote>/opcov/run_all2.sh: line 26: 3485624 Segmentation fault      (core dumped) "$VENV/bin/python" "$SCRIPT" "$OUT" "$POISON"
+attempt 2 ended rc=139
+=== 2.10 attempt 3 ===
+  if a.size() < required_length:
+progress 3400/3657
+progress 3600/3657
+[F1219 13:37:12.965587516 AsyncMM.cu:233] Check failed: a.scalar_type() == at::kBFloat16 (Float vs. BFloat16). 
+[F1219 13:37:12.965974510 AsyncMM.cu:233] Check failed: a.scalar_type() == at::kBFloat16 (Float vs. BFloat16). 
+[F1219 13:37:12.966106255 AsyncMM.cu:233] Check failed: a.scalar_type() == at::kBFloat16 (Float vs. BFloat16). 
+[F1219 13:37:12.966234101 AsyncMM.cu:233] Check failed: a.scalar_type() == at::kBFloat16 (Float vs. BFloat16). 
+[W1219 13:37:12.973289166 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973367896 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973431395 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973491734 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973553320 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973610200 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973667157 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973722777 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973778910 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+[W1219 13:37:12.973835056 CUDASymmetricMemory.cu:860] Warning: Pointer not within any SymmetricMemory allocation, is the tensor allocated from SymmetricMemory? (function rendezvous)
+SUMMARY {"ops_total": 3657, "ops_cuda_kernel": 1299, "aten_total": 3195, "aten_cuda_kernel": 1255, "pass": 105, "unsupported": 177, "error": 44, "timeout": 0, "skip": 120, "resumed_done": 3211}
+DONE
+=== 2.10 summary ===
+{"ops_total": 3657, "ops_cuda_kernel": 1299, "aten_total": 3195, "aten_cuda_kernel": 1255, "pass": 105, "unsupported": 177, "error": 44, "timeout": 0, "skip": 120, "resumed_done": 3211}RUNALL-DONE 2.10
+=== 2.15 attempt 1 ===
+progress 3200/3609
+  return self._op(*args, **kwargs)
+  if a.size() < required_length:
+progress 3400/3609
+  return self._op(*args, **kwargs)
+progress 3600/3609
+SUMMARY {"ops_total": 3609, "ops_cuda_kernel": 1334, "aten_total": 3122, "aten_cuda_kernel": 1278, "pass": 114, "unsupported": 185, "error": 47, "timeout": 0, "skip": 141, "resumed_done": 3122}
+DONE
+=== 2.15 summary ===
+{"ops_total": 3609, "ops_cuda_kernel": 1334, "aten_total": 3122, "aten_cuda_kernel": 1278, "pass": 114, "unsupported": 185, "error": 47, "timeout": 0, "skip": 141, "resumed_done": 3122}RUNALL-DONE 2.15
