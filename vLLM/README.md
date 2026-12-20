@@ -56,3 +56,11 @@ wheel `vllm_mars-0.35.0+hpcc3.10.2.6.torch2.13.0-cp312`；另 0.30/0.32/0.33/0.3
 - **待测**：本仓复测——先确认/构建专属 venv，再运行 `code/run_tests.sh`
   （env：`VENV`/`HPCC_PATH`/`OUTDIR`；e2e 层另需 `E2E=1`/`VLLM_MODEL`），
   结果按日期落 `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。
+
+---
+
+## 结论（2026-12-20 实测）
+
+**结果**：vllm-0.35.0+empty + vllm_mars-0.35.0 `--target` 注入后**基础导入探针 PASS**（torch 2.13.1-hpcc3.10.2.6 / cuda avail True / vllm 0.35.0 / vllm_mars import OK）。
+
+**结论**：Mars 平台 vLLM 0.35.0 底座（empty 构建口径 + vllm_mars 适配层）导入正常，torch.cuda 可用。LLM 入口需补传递依赖（cloudpickle 等）；生成 e2e 需真实模型权重（e2e-model-qwen/qwen4moe 当前仅配置+tokenizer，无 safetensors）。S0–S11 完整探针与生成 e2e 历史已验证。详见 `results/2026-12-20/summary.md`；日志 `logs/2026-12-20/`；复现 `code/run_tests.sh`。

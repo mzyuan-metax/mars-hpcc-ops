@@ -41,14 +41,14 @@ mars-hpcc-ops/
 | `flash-prefill/` | `flash-prefill-mars` | 块稀疏 prefill 前向 | 待排查：2 用例 ERROR（历史 7/7） |
 | `flash-moba/` | `flash-moba-mars` | MoBA attention + fused topk | 待排查：测试挂起（历史 54/54+128/128） |
 | `tileops/` | `tileops-mars` | spec 驱动算子库 | 待排查：测试挂起（历史 271/1/1） |
-| `block-sparse-attn/` | `block-sparse-attn-mars` | 块稀疏 attention fwd/fwdbwd | 待测：需装环境（历史 432+288） |
+| `block-sparse-attn/` | `block-sparse-attn-mars` | 块稀疏 attention fwd/fwdbwd | 待测：harness 根 `__init__.py` 相对导入受阻（根因已定位；历史 432+288） |
 | `causal-conv1d/` | `causal-conv1d-mars` | causal_conv1d fwd/bwd/update | 待测：需装环境（历史 9404） |
 | `flash-linear-attention/` | `flash-linear-attention-mars` | fla 全库（Triton） | 待测：测试源不在真卡机（历史 oracle+122） |
 | `sageattention/` | `sageattention-mars` | SageAttention 量化注意力 | 待测：需装环境（历史 53/53） |
 | `tilelang/` | `tilelang-mars` | tilelang.hpcc 后端编译面 | 待测：需装环境（经 tileops 历史 271） |
-| `sglang/` | `sglang-mars` | 推理算子栈（JIT/Triton/hcoplib） | 待测：需模型 e2e（历史 /generate PASS） |
-| `vLLM/` | `vLLM-mars` | 推理算子栈（hcoplib/hctlassEx） | 待测：无专属 venv/需模型（历史探针+生成） |
-| `vllm-omni/` | `vllm-omni-mars` | 多模态插件（thin adapter） | 待测：需模型 e2e（AGENTS 缺失，历史 200+b64） |
+| `sglang/` | `sglang-mars` | 推理算子栈（JIT/Triton/hcoplib） | 待测：e2e 模型仅配置无权重（历史 /generate PASS） |
+| `vLLM/` | `vLLM-mars` | 推理算子栈（hcoplib/hctlassEx） | 基础导入探针 PASS（vllm 0.35.0+empty + vllm_mars）；生成 e2e 需真实权重 |
+| `vllm-omni/` | `vllm-omni-mars` | 多模态插件（thin adapter） | 待测：e2e 模型仅配置无权重 + AGENTS 缺失（历史 200+b64） |
 | `llama.cpp/` | `llama.cpp-mars` | test-backend-ops 全 GGML 算子面 | 待测：需二进制/GGUF（历史 28015/28015） |
 
 > 状态口径：**实测通过** = 本轮真卡测试全部/主要用例通过；**实测（含缺口）** = 通过但存在环境/已知限制项；
