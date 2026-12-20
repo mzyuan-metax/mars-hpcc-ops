@@ -58,8 +58,8 @@ chunk 加速函数，无源码）缺失 → 全 Triton 路径，功能等价、G
 - **待测**：阶段 2 真卡复测——运行 `code/run_tests.sh`，结果按日期落
   `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。
 
-## 结论（待测）
+## 结论（2026-12-20 实测）
 
 | 日期 | 测试对象 | 结果 | 结论 |
 |---|---|---|---|
-| 待测 | flash-linear-attention-mars（阶段 2 复测） | 待测 | 待测 |
+| 2026-12-20 | flash-linear-attention-mars（venv-fla，`pytest tests/modules/`） | **373 passed / 67 failed / 4 skipped**（≈84.8%） | 主体可用；67 失败中 **56 为 hcTriton `invalid configuration argument` 后端限制**（非 fla 缺陷）+ ~11 数值断言。详见 `results/2026-12-20/summary.md` |

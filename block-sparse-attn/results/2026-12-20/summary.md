@@ -11,7 +11,7 @@ block-sparse 的 `full_test.py` 在当前 harness 下无法产出有效结果：
 1. **直接运行**（`python full_test.py`）：rc=0 但**零输出**——测试文件无 `if __name__ == "__main__"` 块，直接运行只导入不执行。
 2. **pytest 运行（仓库根）**：用例 setup 阶段大面积 ERROR——根因为**仓库根** `block-sparse-attn-mars-src/__init__.py` 第 9 行 `from . import utils`（相对导入）；pytest 自测试文件上溯包目录时导入该根 `__init__.py` → `ImportError: attempted relative import with no known parent package`。
 3. **pytest 运行（测试目录内）**：进入 `fwd/test_correctness/` 用 `python -m pytest full_test.py --co` 可**成功收集 28800 用例**，但运行仍受根 `__init__.py` 影响于 setup 报错；`--import-mode=importlib` 未完全修复。
-4. **clean-dir 隔离**（将 `full_test.py`+`utils.py` 拷出至无根 `__init__.py` 链的目录运行）为可行绕过；惟全量 **28800 用例**（仅 fwd）体量过大，本会话未及全量重跑。
+4. **clean-dir 隔离**（将 `full_test.py`+`utils.py` 拷出至无根 `__init__.py` 链的目录运行）可绕过导入问题、使命题**得以执行**；但执行后首用例即失败于**数值断言**（`full_test.py:218`：输出 diff `2.808` >> 容差 `2×0.00195≈0.0039`），且呈系统性（多用例 F）。这指向**真实数值不符或测试参考实现的环境依赖**，需深入定性（已非导入/harness 问题）；惟全量 **28800 用例**（仅 fwd）体量过大，本会话未及全量重跑与逐用例定性。
 
 **定性**：测试 harness / 测试包打包问题（相对导入 + 缺脚本入口），**非 block_sparse_attn 算子能力缺口**。算子包本身可正常导入（wheel `--target` 注入成功）。
 

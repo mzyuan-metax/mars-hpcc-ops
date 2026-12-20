@@ -43,7 +43,7 @@ mars-hpcc-ops/
 | `tileops/` | `tileops-mars` | spec 驱动算子库 | 待排查：测试挂起（历史 271/1/1） |
 | `block-sparse-attn/` | `block-sparse-attn-mars` | 块稀疏 attention fwd/fwdbwd | 待测：harness 根 `__init__.py` 相对导入受阻（根因已定位；历史 432+288） |
 | `causal-conv1d/` | `causal-conv1d-mars` | causal_conv1d fwd/bwd/update | 待测：需装环境（历史 9404） |
-| `flash-linear-attention/` | `flash-linear-attention-mars` | fla 全库（Triton） | 待测：测试源不在真卡机（历史 oracle+122） |
+| `flash-linear-attention/` | `flash-linear-attention-mars` | fla 全库（Triton） | 实测 373/67/4（≈84.8%）；失败主因 hcTriton 后端配置限制（非 fla 缺陷） |
 | `sageattention/` | `sageattention-mars` | SageAttention 量化注意力 | 待测：需装环境（历史 53/53） |
 | `tilelang/` | `tilelang-mars` | tilelang.hpcc 后端编译面 | 待测：需装环境（经 tileops 历史 271） |
 | `sglang/` | `sglang-mars` | 推理算子栈（JIT/Triton/hcoplib） | 待测：e2e 模型仅配置无权重（历史 /generate PASS） |
