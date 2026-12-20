@@ -1,6 +1,0 @@
-
-<remote>/flash-prefill-mars-src/tests/test_flash_prefill_mars.py:75
-=========================== short test summary info ============================
-ERROR tests/test_flash_prefill_mars.py::test_native
-ERROR tests/test_flash_prefill_mars.py::test_varlen
-2 errors in 2.16s

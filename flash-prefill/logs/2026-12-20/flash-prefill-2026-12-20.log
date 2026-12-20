@@ -1,0 +1,8 @@
+[PASS] native_forward dtype=torch.float16 B=1 S=512 Hq=8 Hk=8 D=64: max|diff|=9.7656e-04 (atol=0.02)
+[PASS] native_forward dtype=torch.bfloat16 B=1 S=512 Hq=8 Hk=8 D=64: max|diff|=7.8125e-03 (atol=0.05)
+[PASS] native_forward dtype=torch.float16 B=1 S=256 Hq=8 Hk=2 D=128: max|diff|=1.9531e-03 (atol=0.02)
+[PASS] varlen dtype=torch.float16 seq0 len=384: max|diff|=9.7656e-04 (atol=0.02)
+[PASS] varlen dtype=torch.float16 seq1 len=256: max|diff|=9.7656e-04 (atol=0.02)
+[PASS] varlen dtype=torch.bfloat16 seq0 len=384: max|diff|=7.8125e-03 (atol=0.05)
+[PASS] varlen dtype=torch.bfloat16 seq1 len=256: max|diff|=7.8125e-03 (atol=0.05)
+ALL PASS

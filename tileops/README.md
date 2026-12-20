@@ -53,8 +53,8 @@ tileops（TileOPs spec 驱动算子库 → Mars HTHPCC）测试记录。结论**
 
 ## 结论（2026-12-19 实测）
 
-**结果**：测试执行挂起（collection 探测亦无产出，手动终止）。
+**结果**：binary_arith + argreduce **271 passed / 1 xfailed / 1 xpassed**（7:42，经 tilelang hpcc 后端 → htcc → Mars GPU 全链路）。
 
-**结论**：疑似 tilelang 后端初始化/htcc 调用/conftest 子进程等待挂起，非算子缺口定性。历史基线 271/1/1。
+**结论**：与历史基线（271/1/1）一致，spec 驱动算子库全过。此前一轮「挂起」系误判——实为 tilelang→htcc 编译 271 个 kernel 耗时（约 8 分钟），前次驱动缺 htcc PATH/LD_LIBRARY_PATH 且 tail 缓冲掩盖进度；补全环境后全过。
 
-覆盖率、支持清单与不支持清单详见 `results/2026-12-19/summary.md`；运行日志见 `logs/2026-12-19/`；复现脚本 `code/run_tests.sh`。
+覆盖率、支持清单与不支持清单详见 `results/2026-12-20/summary.md`；运行日志见 `logs/2026-12-20/`；复现脚本 `code/run_tests.sh`。

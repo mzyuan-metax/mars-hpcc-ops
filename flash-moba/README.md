@@ -55,10 +55,10 @@ gather tensor 替代/smem 重切分（64KB 上限）等。
 - **待测**：阶段 2 真卡复测——运行 `code/run_tests.sh`，结果按日期落
   `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。
 
-## 结论（2026-12-19 实测）
+## 结论（2026-12-20 实测）
 
-**结果**：测试执行挂起（CPU 0%/GPU 空闲/无输出，手动终止）。
+**结果**：`pytest tests/ -v -x` → **710 passed / 1 failed**（11.05s）。
 
-**结论**：疑似 JIT/Triton 编译等待或混环境初始化挂起，非算子缺口定性。历史基线 attention 54/54 + topk 128/128。
+**结论**：此前「挂起」系 `-q|tail` 缓冲假象，改 `-v` 直接输出后正常运行。710 用例通过（attention fwd/bwd + fused topk 主力 + mean-pool）；1 个 fused_topk 用例边际失败（索引 mismatch 0.71% > 0.5% 阈值，建议复核容差或边界）。完整 no-x 复跑遇慢用例（~48% 处）未完成。详见 `results/2026-12-20/summary.md`。
 
-覆盖率、支持清单与不支持清单详见 `results/2026-12-19/summary.md`；运行日志见 `logs/2026-12-19/`；复现脚本 `code/run_tests.sh`。
+覆盖率、支持清单与不支持清单详见 `results/2026-12-20/summary.md`；运行日志见 `logs/2026-12-20/`；复现脚本 `code/run_tests.sh`。

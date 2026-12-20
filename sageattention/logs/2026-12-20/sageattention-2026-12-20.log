@@ -1,0 +1,58 @@
+device: Mars GPU cap=(8, 0)
+== INT8-QK + FP16-PV grid (17 configs) ==
+  [PASS] B1 Hq4/Hkv4 Sq128 Sk128 float16 causal=0 smooth=1 HND: maxerr=0.000304 (gate 0.005)
+        exact-fp32 maxerr=0.323433 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk256 float16 causal=0 smooth=1 HND: maxerr=0.000225 (gate 0.005)
+        exact-fp32 maxerr=0.115454 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk256 float16 causal=1 smooth=1 HND: maxerr=0.001010 (gate 0.005)
+        exact-fp32 maxerr=0.362670 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B2 Hq8/Hkv8 Sq512 Sk512 float16 causal=0 smooth=1 HND: maxerr=0.000257 (gate 0.005)
+        exact-fp32 maxerr=0.291884 (intrinsic quantization error)
+        lse maxerr=0.000001 (gate 0.002); out.dtype=torch.float16
+  [PASS] B2 Hq8/Hkv8 Sq512 Sk512 float16 causal=1 smooth=1 HND: maxerr=0.000959 (gate 0.005)
+        exact-fp32 maxerr=0.615797 (intrinsic quantization error)
+        lse maxerr=0.000001 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv2 Sq256 Sk256 float16 causal=0 smooth=1 HND: maxerr=0.000232 (gate 0.005)
+        exact-fp32 maxerr=0.116701 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv2 Sq256 Sk256 float16 causal=1 smooth=1 HND: maxerr=0.000862 (gate 0.005)
+        exact-fp32 maxerr=0.246068 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq63 Sk63 float16 causal=0 smooth=1 HND: maxerr=0.000499 (gate 0.005)
+        exact-fp32 maxerr=0.016383 (intrinsic quantization error)
+        lse maxerr=0.000001 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq65 Sk65 float16 causal=1 smooth=1 HND: maxerr=0.000859 (gate 0.005)
+        exact-fp32 maxerr=0.258587 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq127 Sk129 float16 causal=0 smooth=1 HND: maxerr=0.000266 (gate 0.005)
+        exact-fp32 maxerr=0.191138 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk512 float16 causal=0 smooth=1 HND: maxerr=0.000146 (gate 0.005)
+        exact-fp32 maxerr=0.149795 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk512 float16 causal=1 smooth=1 HND: maxerr=0.000165 (gate 0.005)
+        exact-fp32 maxerr=0.172237 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B3 Hq4/Hkv4 Sq192 Sk192 float16 causal=1 smooth=0 HND: maxerr=0.000906 (gate 0.005)
+        exact-fp32 maxerr=0.443821 (intrinsic quantization error)
+        lse maxerr=0.000001 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk256 bfloat16 causal=0 smooth=1 HND: maxerr=0.000234 (gate 0.005)
+        exact-fp32 maxerr=0.111437 (intrinsic quantization error)
+        lse maxerr=0.000001 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk256 bfloat16 causal=1 smooth=1 HND: maxerr=0.000795 (gate 0.005)
+        exact-fp32 maxerr=0.349865 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv4 Sq256 Sk256 float16 causal=0 smooth=1 NHD: maxerr=0.000233 (gate 0.005)
+        exact-fp32 maxerr=0.154829 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] B1 Hq4/Hkv2 Sq128 Sk128 bfloat16 causal=0 smooth=0 NHD: maxerr=0.000451 (gate 0.005)
+        exact-fp32 maxerr=0.607813 (intrinsic quantization error)
+        lse maxerr=0.000000 (gate 0.002); out.dtype=torch.float16
+  [PASS] fp8 default raises: FP8 SageAttention requires htcore
+  [PASS] fp8 quantizer roundtrip maxerr=0.014994
+== FP8 forced-path: SKIP (set SAGE_ATTN_FORCE_FP8=1) ==
+
+TOTAL: 53/53 passed

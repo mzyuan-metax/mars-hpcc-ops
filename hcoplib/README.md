@@ -10,13 +10,13 @@ hcoplib（Mars HTHPCC 平台自研推理算子库）测试记录，**倒序排�
 | 真卡算子测试（本 OPS 轮） | — | **待测**（本轮仅盘点，复现脚本已就绪） |
 | 历史验证（移植期，AGENTS.md 记录） | 真卡实测 | **单测 14/14 全 PASS**（含 vllm 栈装毕后复跑 test_vllm_gptq_gemm 5 passed；六扩展模块真卡加载 OK） |
 
-## 结论（2026-12-19 实测）
+## 结论（2026-12-20 实测）
 
-**结果**：测试执行异常：pytest 被脚本式测试文件（导入期 parse_args）触发 INTERNALERROR，忽略后仍超时挂起。
+**结果**：排除 30 个脚本式测试文件后全量运行，**1830 passed / 13 failed / 584 skipped / 697 errors**（86.61s）。
 
-**结论**：hcoplib 包导入正常（6 扩展模块）；异常属测试 harness 兼容性，非算子缺口。历史基线 14/14。待排查项见 summary。
+**结论**：核心算子面 1830 用例通过（6 扩展模块）；697 errors 中 510 源于 fa-venv 缺 `regex` 依赖（环境产物，非算子失败），13 failed 为 beam_numerics rejects 类 + moe_sum_reduce（需复核）。含 regex 的 hcoplib-venv 全量复跑因 moe_router 变体 Triton JIT 过慢（1h25m 至 72%）中断。详见 `results/2026-12-20/summary.md`。
 
-覆盖率、支持清单与不支持清单详见 `results/2026-12-19/summary.md`；运行日志见 `logs/2026-12-19/`；复现脚本 `code/run_tests.sh`。
+覆盖率、支持清单与不支持清单详见 `results/2026-12-20/summary.md`；运行日志见 `logs/2026-12-20/`；复现脚本 `code/run_tests.sh`。
 
 ## 盘点（2026-12-19，未产生测试结论）
 

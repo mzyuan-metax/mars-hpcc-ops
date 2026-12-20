@@ -60,10 +60,10 @@ tile 数）→ 块稀疏 kernel 必须还原 dense attention（dense causal fp32
 - **待测**：阶段 2 真卡复测——运行 `code/run_tests.sh`，结果按日期落
   `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。
 
-## 结论（2026-12-19 实测）
+## 结论（2026-12-20 实测）
 
-**结果**：测试执行异常：test_native/test_varlen 2 用例 ERROR（venv 缺 torch 需 PYTHONPATH 桥接后仍报错）。
+**结果**：脚本模式 **5/5 ALL PASS**（native_forward fp16/GQA + varlen fp16/bf16，vs dense 参考，max|diff| 均在 atol 内）。
 
-**结论**：需取完整 traceback 定性，尚不能定为算子缺口。历史基线 7/7 PASS。
+**结论**：此前 pytest「2 ERROR」系测试为脚本式（裸 `dtype` 参数被误解析为 fixture），非算子缺口；按 `__main__` 脚本模式运行 5/5 全过。详见 `results/2026-12-20/summary.md`。
 
-覆盖率、支持清单与不支持清单详见 `results/2026-12-19/summary.md`；运行日志见 `logs/2026-12-19/`；复现脚本 `code/run_tests.sh`。
+覆盖率、支持清单与不支持清单详见 `results/2026-12-20/summary.md`；运行日志见 `logs/2026-12-20/`；复现脚本 `code/run_tests.sh`。

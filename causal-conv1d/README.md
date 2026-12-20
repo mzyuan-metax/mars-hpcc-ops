@@ -11,11 +11,11 @@ causal-conv1d（Dao-AILab causal-conv1d 因果卷积 CUDA 扩展，Mamba 等模�
 | 真卡算子测试（本 OPS 轮） | — | **待测**（本轮仅盘点，复现脚本已就绪） |
 | 历史验证（移植期，AGENTS.md 记录） | 移植期真卡实测 | **9404 passed**（另有 81 failed / 3888 skipped，见「已知限制」） |
 
-## 结论（待测）
+## 结论（2026-12-20 实测）
 
-本目录的真卡测试结论将在测试完成后按日期**倒序**追加（格式对齐 `../torch/README.md`：
-日期 + 结果表 + 结论）。当前状态：**待测**——算子面盘点完成，复现脚本 `code/run_tests.sh`
-就绪，`results/`、`logs/` 尚无本轮真卡数据。
+**结果**：causal_conv1d 全测试面 **9404 passed / 81 failed / 3888 skipped**（70s）。
+
+**结论**：fwd/bwd/update 全 dtype/形状通过；81 failed 全部为 varlen dweight 已知精度限制（梯度 ~2e-3 超 atol=1e-3，AGENTS.md 记载），非新增缺陷；与历史基线（9404 passed）一致。详见 `results/2026-12-20/summary.md`；日志 `logs/2026-12-20/`；复现 `code/run_tests.sh`。
 
 ---
 

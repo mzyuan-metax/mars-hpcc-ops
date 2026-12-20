@@ -47,6 +47,6 @@ TileLang DSL → TVM TIR → HPCC 设备代码，经 HPCC SDK 工具链（`htcc`
 
 ### 测试状态
 
-- **已有历史验证**：算子套件 271 passed / 1 xfailed / 1 xpassed（数据见上）。
+- **已有历史验证**：算子套件 271 passed / 1 xfailed / 1 xpassed（数据见上）；2026-12-20 经 tileops 套件复测确认同一结果（tilelang hpcc 后端 → htcc → Mars GPU 全链路，见 `../tileops/results/2026-12-20/summary.md`）。
 - **待测**：本仓复测——运行 `code/run_tests.sh`（env：`VENV`/`TILEOPS_SRC`/`HPCC_PATH`/`OUTDIR`），
   结果按日期落 `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。

@@ -1,0 +1,40 @@
+        #                         ref_val_list.append(ref_values[row, head, k].item())
+        #                 torch.set_printoptions(precision=8)
+                        # if row >= 16000:
+                        # print(f"[r={row}, h={head}] k_list: {k_list}, \n o_idx_list: {o_idx_list}, \n ref_idx_list: {ref_idx_list}, \n o_val_list: {o_val_list}, \n ref_val_list: {ref_val_list}")
+                        # # print(f"[r={row}, h={head}] km: {km[row, head, -10:].to(torch.float32)}")
+                        # print(f"[r={row}, h={head}] o_indices: {o_indices[row, head, :]}")
+                        # print(f"[r={row}, h={head}] ref_indices: {ref_indices[row, head, :]}")
+                        # print(f"[r={row}, h={head}] o_values: {o_values[row, head, :]}")
+                        # print(f"[r={row}, h={head}] ref_values: {ref_values[row, head, :]}")
+    
+            # for row in range(km.shape[0]):
+            #     for head in range(km.shape[1]):
+            #         print(f"[r={row}, h={head}] km: {km[row, head, -1:].to(torch.float32)}")
+        # For values, we might have float precision differences
+        # torch.testing.assert_close(o_values.to(torch.float32), ref_values.to(torch.float32), atol=1e-2, rtol=1e-2)
+        # torch.testing.assert_close(o_indices, ref_indices)
+    
+    
+                # print(f"[r={row}, h={head}] ref_indices: {ref_indices[row, head, -10:].to(torch.float32)}")
+    
+        # torch.set_printoptions(profile="full") # reset to default
+        # print(f"o_values: {o_values[-3:, :, :]}")
+        # print(f"ref_values: {ref_values[-3:, :, :]}")
+        # print(f"o_indices: {o_indices[-3:, :, :]}")
+        # print(f"ref_indices: {ref_indices[-3:, :, :]}")
+        # torch.set_printoptions(profile="default") # reset to default
+    
+        # For indices, they should be exactly the same
+        mismatches = (o_indices != ref_indices).sum().item()
+        total_elements = o_indices.numel()
+        mismatch_ratio = mismatches / total_elements if total_elements > 0 else 0
+>       assert mismatch_ratio < 0.005, f"Index mismatch ratio {mismatch_ratio:.4f} is >= 0.5%"
+E       AssertionError: Index mismatch ratio 0.0071 is >= 0.5%
+E       assert 0.0071086883544921875 < 0.005
+
+tests/test_fused_topk.py:254: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_fused_topk.py::test_moba_fused_topk[4-16-512-64-dtype1-True-1-64]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+======================== 1 failed, 710 passed in 11.05s ========================

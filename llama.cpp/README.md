@@ -52,3 +52,13 @@ llama 库（src/，227 文件）0 修改。
 - **待测**：本仓复测——确认二进制/模型路径后运行 `code/run_tests.sh`
   （env：`LLAMA_BIN`/`LLAMA_SERVER`/`GGUF`/`HPCC_PATH`/`OUTDIR`），
   结果按日期落 `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。
+
+---
+
+## 结论（2026-12-20 实测）
+
+**结果**：test-backend-ops 全 GGML 算子面 **28015/28015 tests passed，3/3 backends passed（HPCC0 + HPCC1 + CPU），0 FAIL**。
+
+**结论**：GGML 全算子族（GET_ROWS/CONV_3D/MUL_MAT/LIGHTNING_INDEXER 等）× 数据类型 × 形状组合在 Mars GPU 双后端 + CPU 参考全部通过，GPU 与 CPU 对拍一致；与历史基线一致。已知限制（FA f16-f16 KV、token_embd q6_K 回退 CPU、无 VMM/graphs/NCCL）见盘点。server e2e + llama-bench 为可选后续（真卡机已有 Qwen3-0.6B GGUF）。
+
+覆盖率与已知限制详见 `results/2026-12-20/summary.md`；运行日志 `logs/2026-12-20/test-backend-ops-2026-12-20.log`；复现脚本 `code/run_tests.sh`。

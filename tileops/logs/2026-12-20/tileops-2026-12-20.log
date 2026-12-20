@@ -1,0 +1,40 @@
+tests/ops/test_argreduce.py::test_argreduce_rejects_multidim[tileops._ops.reduction.argreduce.ArgminFwdOp-dim1] PASSED [ 88%]
+tests/ops/test_argreduce.py::test_argreduce_rejects_multidim[tileops._ops.reduction.argreduce.ArgmaxFwdOp-dim2] PASSED [ 89%]
+tests/ops/test_argreduce.py::test_argreduce_rejects_multidim[tileops._ops.reduction.argreduce.ArgminFwdOp-dim3] PASSED [ 89%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape0-dtype0] PASSED  [ 89%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape1-dtype1] PASSED  [ 90%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape2-dtype2] PASSED  [ 90%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape3-dtype3] PASSED  [ 90%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape4-dtype4] PASSED  [ 91%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape5-dtype5] PASSED  [ 91%]
+tests/ops/test_argreduce.py::test_argmax_dim_none[shape6-dtype6] PASSED  [ 91%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape0-dtype0] PASSED  [ 92%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape1-dtype1] PASSED  [ 92%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape2-dtype2] PASSED  [ 93%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape3-dtype3] PASSED  [ 93%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape4-dtype4] PASSED  [ 93%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape5-dtype5] PASSED  [ 94%]
+tests/ops/test_argreduce.py::test_argmin_dim_none[shape6-dtype6] PASSED  [ 94%]
+tests/ops/test_argreduce.py::test_argreduce_large_n[argmax-dtype0] PASSED [ 94%]
+tests/ops/test_argreduce.py::test_argreduce_large_n[argmin-dtype1] PASSED [ 95%]
+tests/ops/test_argreduce.py::test_strided_stage_with_a_partial_last_step PASSED [ 95%]
+tests/ops/test_argreduce.py::test_argreduce_first_index_and_nan_semantics[argmax] PASSED [ 95%]
+tests/ops/test_argreduce.py::test_argreduce_first_index_and_nan_semantics[argmin] PASSED [ 96%]
+tests/ops/test_argreduce.py::test_argreduce_ties_between_two_nans[8-argmax] PASSED [ 96%]
+tests/ops/test_argreduce.py::test_argreduce_ties_between_two_nans[8-argmin] PASSED [ 97%]
+tests/ops/test_argreduce.py::test_argreduce_ties_between_two_nans[4096-argmax] PASSED [ 97%]
+tests/ops/test_argreduce.py::test_argreduce_ties_between_two_nans[4096-argmin] PASSED [ 97%]
+tests/ops/test_argreduce.py::test_argreduce_ties_between_two_nans[40960-argmax] PASSED [ 98%]
+tests/ops/test_argreduce.py::test_argreduce_ties_between_two_nans[40960-argmin] PASSED [ 98%]
+tests/ops/test_argreduce.py::test_argmax_wide_rows_under_tuning[False] XPASS [ 98%]
+tests/ops/test_argreduce.py::test_argmax_wide_rows_under_tuning[True] XFAIL [ 99%]
+tests/ops/test_argreduce.py::test_argmax_contiguous_input_off_a_vector_boundary[rows] PASSED [ 99%]
+tests/ops/test_argreduce.py::test_argmax_contiguous_input_off_a_vector_boundary[strided] PASSED [100%]
+
+=============================== warnings summary ===============================
+src/tileops/backend/_dispatch.py:5
+  <remote>/tileops-src/src/tileops/backend/_dispatch.py:5: UserWarning: Could not find flash_attn package installed. Please try to install flash_attn whl pacakge using pip command and make sure it can be imported properly
+    import torch
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======= 271 passed, 1 xfailed, 1 xpassed, 1 warning in 462.99s (0:07:42) =======

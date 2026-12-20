@@ -53,8 +53,8 @@ block-sparse-attn（块稀疏注意力 → Mars HTHPCC）测试记录。结论**
 - **待测**：阶段 2 真卡复测——先按环境节建 venv 装 wheel，再运行 `code/run_tests.sh`；
   结果按日期落 `results/<YYYY-MM-DD>/`、日志落 `logs/<YYYY-MM-DD>/`。
 
-## 结论（待测）
+## 结论（2026-12-20）—— 待测（测试 harness 受阻，根因已定位）
 
 | 日期 | 测试对象 | 结果 | 结论 |
 |---|---|---|---|
-| 待测 | block-sparse-attn-mars（阶段 2 复测） | 待测 | 待测 |
+| 2026-12-20 | block-sparse-attn-mars | 待测（harness 受阻） | pytest 收集/用例阶段大面积 ERROR：测试包 `__init__.py` 相对导入 `from . import utils` 报 `no known parent package`；直接运行无 `__main__` 零输出。属测试打包问题，非算子缺口。历史基线 432+288 passed。详见 `results/2026-12-20/summary.md` |
