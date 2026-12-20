@@ -22,7 +22,7 @@ mars-hpcc-ops/
 
 | 框架目录 | 对应移植仓库 | 算子面 | 测试状态（2026-12-19） |
 |---|---|---|---|
-| `torch/` | `pytorch-mars` | 全 aten 算子（schema 驱动） | 实测：2.0–2.15 各版本真机全覆盖 |
+| `torch/` | `pytorch-mars` | 全 torch.ops 命名空间算子（schema 驱动，逐命名空间分开统计） | 实测：2.0–2.15 各版本真机 100% 覆盖（3419–3657/版本）；aten 算子库 62-64%、GPU 原生层 67-71% |
 | `flash-attention/` | `flash-attention-mars` | FA2 主包 fwd/bwd + 4 子包 | 实测通过：主包 4/4、子包 50/50 |
 | `flash-attn-3/` | `flash-attn-3-mars` | FA3 公共 API（forward-only） | 实测通过：32/32 |
 | `flash-kda/` | `flash-kda-mars` | KDA fwd（fla 路线） | 实测通过：ALL PASS（err_ratio<1e-2） |
