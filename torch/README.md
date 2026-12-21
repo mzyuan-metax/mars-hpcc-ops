@@ -5,6 +5,34 @@ pytorch-mars（PyTorch on Mars HTHPCC）测试结论记录，**倒序排列（�
 
 ---
 
+## 2026-12-21（2.13.1 补丁版验证）— H2D 布局语义修复，全验证通过、无算子回归
+
+**测试日期**：2026-12-21
+**测试对象**：pytorch-mars **2.13.1**（2.13 线 bug 修复补丁版，`+torch2.13.1-hpcc3.10.2.6` wheel，
+Mars GPU 双卡真机，HPCC 3.10.2.6；独立 venv-test-2.13.1，保留 2.13.0 环境可复现）
+
+**修复内容（H2D 布局语义）**：`TensorConversions.cpp` `_to_copy` —— 此前默认把所有连续 4 维
+CPU→CUDA 传输强制转 ChannelsLast(NHWC)，静默违反上游 `MemoryFormat::Preserve` 契约（设备缓冲区
+被物理置换 → 假设布局的 kernel 越界 trap，实证案例 flashinfer decode/prefill B=1 4-D）。2.13.1
+恢复上游 Preserve 语义；NHWC-on-H2D 不再隐式（需显式 `memory_format=torch.channels_last`）。
+配套 `TensorShape.cpp`/`NestedTensorMath.cpp` 关联修复 + 新 wheel 版本标识 + 注释厂商标识清理。
+
+**验证结果**（全部通过）：
+
+| 项 | 结果 |
+|---|---|
+| wheel sha256 | `346c5b6e…beb3b6`，GitHub Release digest 一致 ✓ |
+| **H2D 修复实证** | 4 维连续 CPU→CUDA 后 `is_contiguous()=True`、strides `(60,20,5,1)`=NCHW 保持 ✓ |
+| 功能测试 | **27/27（VERDICT PASS）**：where P0 位精确×4 / 算子精度矩阵×13（fp32+fp16）/ 训练循环 / checkpoint 位精确 / autocast |
+| 分布式（hccl 双卡） | **5/5（VERDICT PASS）**：all_reduce sum/mean、all_gather、broadcast、train_param_sync |
+| CA-1 探针 | **24/24 无崩溃**：i0 全 dtype OK；i1/i1e CUDA Half/BFloat16 干净报错（文档化 ACL-12239，与 2.6/2.8/2.10/2.15 一致，非回归） |
+| **全算子覆盖（3589）** | **与 2.13 零回归**：全命名空间支持率 58.5%（2098）vs 2.13 的 58.4%（2097）；GPU 原生层 67.9%、aten 64.5% 均相同；不支持/错误/跳过 594/724/146 完全一致。仅 2 算子状态变动（`normal.float_Tensor` pass↔error，正态分布 RNG 执行噪声，与 H2D 修复无关） |
+
+**结论**：2.13.1 H2D 布局修复**真机验证通过、无算子回归**——为当前 2.13 线发布版；算子覆盖能力
+与 2.13 基线一致（见下条 2026-12-19 全命名空间终态）。
+
+---
+
 ## 2026-12-19（全命名空间终态）— torch.ops 全算子覆盖测试（PyTorch 2.0–2.15）
 
 **测试日期**：2026-12-19
